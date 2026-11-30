@@ -7,6 +7,13 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-11-30
+
+### Fixed
+
+- Newsletter guidance checks for requested attachments before confirmation and offers the Solibo Home
+  upload link when a file cannot be attached from chat.
+
 ## [1.6.0] - 2026-11-27
 
 ### Added
