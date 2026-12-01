@@ -7,6 +7,20 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-01
+
+### Added
+
+- Receivables follow-up names `credit_customer_invoices` to credit up to 50 invoices of one company in
+  one confirmed step (each in full or by lines, one credit note text), with each invoice's outcome reported.
+- Receivables follow-up names `resend_customer_invoice` to send an invoice, or a sent first or second
+  reminder, to the customer again by email, Digipost or printed letter, confirmed with
+  `confirm_pending_communication`.
+
+### Changed
+
+- Conversation triage says "set `unread` to true" rather than "pass `unread` true".
+
 ## [1.7.0] - 2026-12-01
 
 ### Added
