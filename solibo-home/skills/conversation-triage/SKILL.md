@@ -23,7 +23,7 @@ tool and one confirmation.
    `latestPublicMessageSide` (NON_BOARD means a board reply is due), `folderId`, `categoryIds`,
    `orderBy` (default LATEST_ACTIVITY_AT, newest first), `count` (default 25). Follow `paging.next` only as
    far as the question needs; do not page through thousands of threads to answer "what is going on".
-4. Across all of the user's companies, `get_my_conversations` groups by company; pass `unread` true for
+4. Across all of the user's companies, `get_my_conversations` groups by company; set `unread` to true for
    new mail and keep the same value while paging.
 
 ## Reading a thread

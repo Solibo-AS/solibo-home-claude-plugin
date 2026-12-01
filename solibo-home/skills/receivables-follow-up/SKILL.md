@@ -30,11 +30,15 @@ description: "Work through overdue customer invoices and customer debt in Solibo
 |---|---|
 | Postpone reminders or collection (utsett innkreving) | Use `set_invoice_overdue_delay` with the open invoice references and the agreed start and optional end. Use `end_invoice_overdue_delay` to change an active delay's end, or `remove_invoice_overdue_delay` to remove one before it starts. Show the affected invoices and the dates. |
 | Credit a produced invoice | Check `get_invoice_credits` and use `credit_customer_invoice` for the exact invoice. Omit lines for a full credit when nothing was credited earlier, or specify line numbers and positive NOK amounts for partial credit. The credit note is booked to accounting and cannot be withdrawn. |
+| Credit several invoices at once (massekreditering) | Use `credit_customer_invoices` with up to 50 invoice references in one company, each with optional lines, and one credit note text. If any invoice fails the checks, the preview lists every problem; fix or leave those out. After confirmation, report each invoice's outcome, and read `get_invoice_credits` before retrying one that was not confirmed in time. |
+| Send an invoice or reminder again | Use `resend_customer_invoice` with the invoice, the document (INVOICE, FIRST_REMINDER or SECOND_REMINDER) and the channel (EMAIL, DIGIPOST or PRINT). Give an email or print address only when the user names one for this send; otherwise the customer's own is used. The customer receives it and it cannot be recalled. Confirm it with `confirm_pending_communication`. |
 | Close for manual handling (lukk faktura) | Use `close_customer_invoice` with a reason. This permanently stops reminders, interest and collection. Closing creates no credit note, loss posting or customer notice. |
 | Create a claim (opprett krav) | Use `create_customer_ledger_claim` with chosen debts from the ledger's `claimableDebts`. Show principal moved, interest, fee, extra lines and any old fees or interest being written off. The preview is Solibo Home's own calculation. |
 | Cancel a claim or handle a posting | Use `cancel_customer_ledger_claim` for an unpaid claim with a reason. The original debt remains. Use `approve_customer_ledger_posting` only when the user confirms the posting is genuine debt, or `revoke_customer_ledger_posting_approval` when undoing an approval that no claim covers. |
 
 For a write, pin the working company with `set_working_company` and create the action preview.
 Show the exact customer, invoices or postings and the financial or collection effects. After
-explicit approval, call `confirm_pending_write` with only `previewId` and `confirmed` true.
+explicit approval, call `confirm_pending_write` with only `previewId` and `confirmed` true; a resend
+(`resend_customer_invoice`) is a customer communication, so confirm it with
+`confirm_pending_communication` instead, with the same two arguments.
 If Solibo Home reports the ledger changed, prepare a fresh preview for approval.
