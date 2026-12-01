@@ -50,6 +50,13 @@ ask before the preview.
   fields, and for email `htmlText`, `attachments`, `inlineDocuments` and `files`. The preview saves
   nothing. After approval, `confirm_pending_communication` saves a draft and returns `newsletterId` or
   `broadcastId`.
+- For email, check that every requested file is included in the preview before asking for confirmation.
+  Treat `Attachments: none` as zero regular attachments and check inline documents separately. If a
+  requested file is missing or you already know it cannot be transferred, call `get_document_upload_options`
+  with the resolved `companyId`. Name the missing file and show the returned `homeUrl` and upload
+  instructions before asking for any confirmation. After upload, find the file in Solibo Home, reuse its
+  `sourceDocumentId` and show a fresh preview. Proceed without a requested file only if the user explicitly
+  chooses to leave it out. This also applies before scheduling or sending.
 - To schedule, set `scheduledAt` to a full timestamp with an offset ("2026-11-04T09:00:00+01:00") on the
   draft; the saved draft has status scheduled and nothing more is needed. A past value is treated as
   "send now" intent, so ask instead of guessing.

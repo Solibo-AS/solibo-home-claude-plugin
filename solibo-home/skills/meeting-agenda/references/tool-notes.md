@@ -31,7 +31,7 @@ are person ids. Write tools return a preview; confirm with `confirm_pending_writ
 | `add_issue_conversation` | `companyId`, `issueId`, `conversationId` | none | `action` |
 | `add_issue_section` | `companyId`, `issueId`, `sectionId` (from `search_sections`) | none | `action` |
 | `send_meeting_summons` | `companyId`, `meetingId` | `comment` | `sent` (notifies all participants, guests and externals included) |
-| `rsvp_meeting` | `companyId`, `meetingId`, `participantId`, `rsvp` YES, NO or MAYBE | `comment` | `rsvp` |
+| `rsvp_meeting` | `companyId`, `meetingId`, `participantId`, `rsvp` YES or NO | `comment` | `rsvp` |
 | `start_meeting`, `close_meeting`, `reopen_meeting` | `companyId`, `meetingId` | none | `status` |
 | `mark_meeting_attendance` | `companyId`, `meetingId`, `participantId`, `attended` | none | `attended` |
 | `finalize_meeting_signing` | `companyId`, `meetingId` | none | `finalized` |

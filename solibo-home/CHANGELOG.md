@@ -7,6 +7,30 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-01
+
+### Added
+
+- Portfolio sweeps name `search_company_leads` for lead companies (prospects with status LEAD), searchable
+  by municipality, county, cadastral unit, postal code, postal area, street and classification.
+
+### Changed
+
+- Solibo staff work on Solibo-managed, active companies by default; portfolio sweeps widen with
+  `includeAllCompanies` only when the user asks for onboarding, imported, inactive or self-managed
+  companies.
+
+### Fixed
+
+- Meeting RSVPs are YES or NO; the skill no longer offers MAYBE, which Solibo Home does not accept.
+
+## [1.6.1] - 2026-11-30
+
+### Fixed
+
+- Newsletter guidance checks for requested attachments before confirmation and offers the Solibo Home
+  upload link when a file cannot be attached from chat.
+
 ## [1.6.0] - 2026-11-27
 
 ### Added

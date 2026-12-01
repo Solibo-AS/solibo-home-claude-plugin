@@ -10,8 +10,13 @@ beats one call per company; a sweep over 800 companies with a per-company tool i
 
 ## Scope first
 
-1. `initialize_session_context` once. Staff see `audience.isSoliboStaff` true and every company as
-   relevant. If it is false, the portfolio is the user's own companies from the session context (a board
+1. `initialize_session_context` once. Staff see `audience.isSoliboStaff` true; their `companies` are the
+   Solibo-managed, active companies, and every one of them is relevant. Only when the user asks for
+   onboarding, imported, inactive or self-managed companies, pass `includeAllCompanies: true` to
+   `search_companies`, `get_portfolio_overview`, `get_team_performance` or
+   `get_unapproved_invoices_overview`. Lead companies (prospects with status LEAD) are in no company list;
+   staff whose role gives access find them with `search_company_leads`, by municipality or county number,
+   gnr/bnr/festenummer, postal code, postal area, street or classification. If it is false, the portfolio is the user's own companies from the session context (a board
    member or accountant with several communities): run the sweeps below over those `companyIds` and skip
    the staff-only tools, which are not listed for them (`get_staff_portfolios`, `set_acting_as`,
    `clear_acting_as`, `get_team_performance`, `get_invoice_approval_backlog`). Asked to act as another
