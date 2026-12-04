@@ -6,6 +6,9 @@ strings except `directRecipientPersonIds`, `directRecipientOrganizationIds` and 
 
 | Tool | Kind | Required | Optional | Result fields to use |
 |---|---|---|---|---|
+| `set_neighborhood_post_comments` | preview, communication confirm | `companyId`, `postId`, boolean `commentsEnabled` | none | Company, post and action |
+| `moderate_neighborhood_post` | preview, communication confirm | `companyId`, `postId`, `action` HIDE or RESTORE | none | Company, post and action |
+| `moderate_neighborhood_comment` | preview, communication confirm | `companyId`, `postId`, `commentId`, `action` LOCK, UNLOCK, HIDE or RESTORE | none | Company, post, comment and action |
 | `get_communication_notification_groups` | read | `companyId`, `channel` EMAIL or SMS | none | `notificationGroups[].recipients[].{id,name,reserved}`, `tags[].key` (tag names for `recipientTags`) |
 | `get_sms_readiness` | read | `companyId` | `broadcastId` (an unsent broadcast), `includePurchases`, `count` | `availableCount`, `hasEnoughAvailable`, `validation` (ENOUGH, NOT_ENOUGH, NOT_APPLICABLE when already sent, NOT_FOUND), `requiredBundle` |
 | `validate_homepage_sms` | read | `companyId` | `postId`, `groups[]` | `enoughSmsCredits`, `message` |

@@ -1,16 +1,16 @@
 ---
 name: company-briefing
-description: "Status briefing for one housing community (borettslag, sameie, boligselskap) or a portfolio in Solibo Home. Use when the user asks how a company is doing, wants a board briefing, a morning or weekly brief, priorities, what needs attention, or an overview of open tasks, cases, conversations and meetings. Covers resolving the company by name, choosing between board report, snapshot and activity digest, and drilling down only where the briefing shows a need. Money, budget, invoices and bills belong to economy-review."
+description: "Status briefing for one housing community (borettslag, sameie, boligselskap) or a portfolio in Solibo Home. Use when the user asks how a company is doing, wants a board briefing, a morning or weekly brief, personal notification inbox or preferences, priorities, what needs attention, or an overview of open tasks, cases, conversations and meetings. Covers resolving the company by name, choosing between board report, snapshot and activity digest, and drilling down only where the briefing shows a need. Money, budget, invoices and bills belong to economy-review."
 ---
 
 # Company briefing
 
 This skill is guidance, not data. Every count, item, amount and link in a briefing comes from a tool result in
-this conversation: after loading the skill, call the aggregate tool, then answer. Never answer a status question
+this conversation. For company status, call the aggregate tool. For personal inbox or preference questions, use the personal tools below. Never answer a status question
 from the skill text or from memory, and when the user rules out a source (for example the economy tools), say
 that part is unavailable instead of describing it.
 
-Answer status questions with one aggregate call, then drill down only where the aggregate shows a need or
+Answer company status questions with one aggregate call, then drill down only where the aggregate shows a need or
 the user asks. Do not rebuild the picture by looping `search_tasks`, `search_issues`, `search_meetings`,
 `search_documents` and `search_conversations` over a company: `get_company_snapshot` and `get_board_report`
 already read those sources together.
@@ -25,6 +25,20 @@ already read those sources together.
    user already gave as a name. Several matches: ask which one.
 3. For a series of questions about one company, call `set_working_company` once. Later calls may omit
    `companyId`; passing a different `companyId` while a working company is set is an error.
+
+## Personal inbox and notification preferences
+
+For the signed-in person's own inbox, use `get_my_notification_summary` for unread lines by
+company or `list_my_notifications` for the activity. Use `filterCompanyId`, `unread` and `topic`
+where requested. A conversation or post thread can group several notifications into one line.
+Use `mark_my_notification_read` with its exact line ID, or `mark_my_notifications_read` with
+`inboxCompanyId` for one company. Set `allCompanies` true only when that full scope was requested.
+
+Use `get_my_notification_preferences` to read delivery switches, quiet hours and topic rules.
+`effectiveCompanyId` resolves the choices for one company. For a requested change, pass only the
+specified fields to `update_my_notification_preferences`. Show the preview, including any
+account-wide email subscription effect. Marking lines read and changing preferences both require
+explicit approval followed by `confirm_pending_write` with only `previewId` and `confirmed` true.
 
 ## Pick the aggregate
 
