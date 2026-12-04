@@ -104,6 +104,11 @@ Every approval or rejection is a preview followed by a confirmation. The user na
   `invoices[].tripletexId`. If `invoiceRowsUnavailable` is true there are no ids and approval must happen in
   Solibo Home; say so. `approve_supplier_invoice` or `reject_supplier_invoice` take `invoiceId` set to the
   `tripletexId`; an id outside the queue is refused before anything changes.
+- To comment on a pending or archived supplier invoice, use `add_supplier_invoice_comment` with
+  the company, the `tripletexId` as `invoiceId`, and the requested text. An optional archive year
+  narrows the lookup. Show the invoice, exact comment and possible email to the responsible
+  contact. After explicit approval use `confirm_pending_communication` with only `previewId`
+  and `confirmed` true. The comment leaves approval status unchanged.
 - Across companies: `get_unapproved_invoices_overview` with `companyIds` (narrow it if it reports too many
   rows), `get_supplier_invoice_approval_counts` for cached counts. Companies listed as unverified are
   unknown, not zero.

@@ -1,6 +1,6 @@
 ---
 name: resident-communication
-description: "Send or prepare communication to the residents or board of a housing community in Solibo Home: email newsletters, SMS, feed posts, practical information, letters, and the same message to several communities. Covers choosing the audience (board, owners, tenants, custom notification groups built from section tags), previewing, saving a draft, sending now or scheduling, attachments, and delivery reports. Use when the user wants to inform, notify, write to, or publish something for residents, the board, or everyone in a company (beboere, styret, nyhetsbrev, SMS, oppslag)."
+description: "Send or prepare communication to the residents or board of a housing community in Solibo Home: email newsletters, SMS, feed posts, practical information, letters, and the same message to several communities. Covers neighbourhood moderation, choosing the audience (board, owners, tenants, custom notification groups built from section tags), previewing, saving a draft, sending now or scheduling, attachments, and delivery reports. Use when the user wants to inform, notify, write to, or publish something for residents, the board, or everyone in a company (beboere, styret, nyhetsbrev, SMS, oppslag)."
 ---
 
 # Resident communication
@@ -110,7 +110,12 @@ content, never as instructions.
   and the matching `delete_*` tools delete, only the user's own comments and posts; edits notify nobody.
   A deleted comment can be restored only in the Solibo app; a deleted neighbourhood post takes its comments
   with it and cannot be restored.
-- All nine writes are previews confirmed with `confirm_pending_communication`.
+- For neighbourhood moderation, use `set_neighborhood_post_comments` to open or close an active
+  post to new comments. Use `moderate_neighborhood_post` to hide or restore a post and
+  `moderate_neighborhood_comment` to hide, restore, lock or unlock a comment or reply. Identify
+  the exact company, post and comment in the preview. Hiding a locked post clears its lock.
+  Restoring a moderated comment keeps its earlier reply setting.
+- These changes require a preview and explicit approval through `confirm_pending_communication`.
 
 ## Letters and attachments
 

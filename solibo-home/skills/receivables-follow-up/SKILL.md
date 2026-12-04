@@ -1,6 +1,6 @@
 ---
 name: receivables-follow-up
-description: "Work through overdue customer invoices and customer debt in Solibo Home. Use for Videre behandling, restanser, restansebrev, purring, postponing collection, crediting or closing a produced customer invoice, or creating or cancelling a claim in kundereskontro. Applies where the signed-in user has the relevant invoicing access."
+description: "Work through overdue customer invoices and customer debt in Solibo Home. Use for portfolio claims, provider collection cases, Videre behandling, restanser, restansebrev, purring, postponing collection, crediting or closing a produced customer invoice, or creating or cancelling a claim in kundereskontro. Applies where the signed-in user has the relevant invoicing access."
 ---
 
 # Receivables follow-up
@@ -23,6 +23,15 @@ description: "Work through overdue customer invoices and customer debt in Solibo
    last Tripletex sync time. If the user requests a fresh sync, prepare
    `refresh_company_customer_ledger` and confirm it before requesting the sync. If it is running,
    report that status and reread the ledger when needed.
+
+## Find claims or provider cases across companies
+
+Use `search_portfolio_claims` for OPEN claims or CLOSED claims that were paid or cancelled.
+Use `search_collection_cases` for invoices and claims with a collection provider. ACTIVE and
+CLOSED describe the provider case. The separate `open` field describes the invoice. Pass the
+selected `companyId` or `companyIds`. Keep provider references masked and unknown outstanding
+amounts unknown. For complete results follow `paging.next` with the same company selection and
+state, even when a page is empty. The backend supplies no portfolio total.
 
 ## Prepare the requested action
 

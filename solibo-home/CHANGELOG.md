@@ -7,6 +7,19 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-04
+
+### Added
+
+- Company briefings cover the signed-in user's notification inbox and delivery preferences.
+- Economy review covers commenting on pending and archived supplier invoices.
+- Receivables follow-up covers claims and collection-provider cases across selected companies.
+- Resident communication covers moderating neighbourhood posts, comments and replies.
+
+### Changed
+
+- Payment allocation uses the masked receiving account to help distinguish similar payments.
+
 ## [1.8.0] - 2026-12-01
 
 ### Added
