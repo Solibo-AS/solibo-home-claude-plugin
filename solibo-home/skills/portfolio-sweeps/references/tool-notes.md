@@ -1,7 +1,7 @@
 # Tool notes for portfolio sweeps
 
 Staff-only tools are hidden from non-staff lists: `get_staff_portfolios`, `set_acting_as`,
-`clear_acting_as`, `get_team_performance`, `get_invoice_approval_backlog`. Paged reads return `items[]`,
+`clear_acting_as`. Paged reads return `items[]`,
 `meta.totalCount` and `paging.next`. The accounting tools take integer ids; the rest take strings.
 
 | Tool | Required | Useful optional arguments | Result fields to use |
@@ -29,9 +29,7 @@ Staff-only tools are hidden from non-staff lists: `get_staff_portfolios`, `set_a
 | `get_invoice_plan` | `companyId`, `planId` | `at` | `name`, `active`, `type`, `nextPreview`, `settings`, `distributions[]`, `transactions[]`, `lines[]` |
 | `get_invoice_plan_distributions`, `get_invoice_plan_lines`, `get_invoice_plan_settings` | `companyId`, `planId` | `count`, `pageToken`, `active` (lines), `at` (settings) | `items[]` or `revisions[]` |
 | `preview_invoicing_plan` | `companyId`, `planId` | `at`, `forced`, `count` (100; prefer one large page) | `items[].{boligNr,dueDate,invoiceDate,payer,lines[],lineGroups[],lineCount,total,note}`, `notice`, `blocked`, `issues[]`; a payer billed for several sections has its lines in `lineGroups`; empty means no run is due now, so retry with `forced` true or `at` set to the plan's `nextPreview` |
-| `get_invoice_approval_backlog` | none | `includeFields` | `accountants[].{accountantName,totalInvoices,totalNok,totalOverdue,companies[].{companyName,invoices[].{tripletexId,supplierName,amount,dueDate,ageDays}}}`, `withoutAccountant.{totalInvoices,totalNok,companies[]}` (companies in no accountant's portfolio; counted in the top-level totals), `unverifiedCompanyIds`, `note` |
 | `get_unapproved_invoices_overview` | none | `companyIds` | `companies[].{companyId,companyName,invoiceCount,earliestDueDate,invoices[].{tripletexId,supplierName,amount,dueDate}}`, `unverifiedCompanyIds` |
-| `get_team_performance` | none | `includeFields` | `administrators[].{adminName,portfolioSize,totalNew,totalInProgress,totalOverdueTasks,workloadScore}`, `staleCompanies[].{companyName,newConversationCount,daysSinceOldest}` |
 | `get_homepage` | `companyId` | `feedCount` | `feed[]`, `practicalInformation[]` |
 | `get_board_report`, `get_company_snapshot` | `companyId` | see the company-briefing skill | single-company aggregates |
 | `create_issues_for_companies`, `create_tasks_for_companies`, `create_conversations_for_companies`, `create_meetings_for_companies`, `create_feed_posts_for_companies`, `create_practical_info_for_companies` | `companyIds` (max 500), `titleTemplate` (+ `contentTemplate`, times or participants per tool) | `responsibleId`, `responsibleByCompany[]`, `dueDate`, `participants[]`, `participantsByCompany[]`, `location`, notify groups, `publishedAt`, `draft` | preview `companies[].{companyId,companyName,warnings}`, `unresolvedPlaceholders`; after `confirm_pending_write` `items[].{companyId,entityId,status,warnings}` |

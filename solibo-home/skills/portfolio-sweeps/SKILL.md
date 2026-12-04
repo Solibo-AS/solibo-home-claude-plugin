@@ -1,6 +1,6 @@
 ---
 name: portfolio-sweeps
-description: "Work across many housing communities at once in Solibo Home: which companies an administrator or accountant is assigned, portfolio rankings, company detail exports (invoice reception, business agreements) as CSV, invoicing audits across plans and transactions, first-invoice follow-up for newly managed companies, accounting comparisons, approval backlogs, team workload, and the same record created in many companies. Use when the user asks about \"all my companies\", their portfolio, every borettslag or sameie they manage, or a list that spans more than a handful of companies."
+description: "Work across many housing communities at once in Solibo Home: which companies an administrator or accountant is assigned, company-level conversation queues, company detail exports (invoice reception, business agreements) as CSV, invoicing audits across plans and transactions, first-invoice follow-up for newly managed companies, accounting comparisons, company-level invoice approval backlogs, and the same record created in many companies. Use when the user asks about \"all my companies\", their portfolio, every borettslag or sameie they manage, or a list that spans more than a handful of companies."
 ---
 
 # Portfolio sweeps
@@ -13,13 +13,13 @@ beats one call per company; a sweep over 800 companies with a per-company tool i
 1. `initialize_session_context` once. Staff see `audience.isSoliboStaff` true; their `companies` are the
    Solibo-managed, active companies, and every one of them is relevant. Only when the user asks for
    onboarding, imported, inactive or self-managed companies, pass `includeAllCompanies: true` to
-   `search_companies`, `get_portfolio_overview`, `get_team_performance` or
+   `search_companies`, `get_portfolio_overview` or
    `get_unapproved_invoices_overview`. Lead companies (prospects with status LEAD) are in no company list;
    staff whose role gives access find them with `search_company_leads`, by municipality or county number,
    gnr/bnr/festenummer, postal code, postal area, street or classification. If it is false, the portfolio is the user's own companies from the session context (a board
    member or accountant with several communities): run the sweeps below over those `companyIds` and skip
    the staff-only tools, which are not listed for them (`get_staff_portfolios`, `set_acting_as`,
-   `clear_acting_as`, `get_team_performance`, `get_invoice_approval_backlog`). Asked to act as another
+   `clear_acting_as`). Asked to act as another
    administrator, say that is a Solibo staff workflow and offer the user's own companies instead.
 2. Staff only, "my assigned companies": `get_staff_portfolios` lists administrators and accountants with
    their companies; pass those explicit `companyIds` onward. Assignment is not the same as readable
@@ -44,8 +44,8 @@ beats one call per company; a sweep over 800 companies with a per-company tool i
 | New tenants and sublets (fremleie) | `list_recent_tenant_registrations` with `companyIds` and `registeredAtFrom` (the last 30 days by default); no contact details |
 | Companies without invoicing accounts | `get_invoicing_settings_for_companies` first; call `get_invoicing_accounts` only for companies known to invoice (it returns "not found" for the rest, and 900 such calls is the sweep to avoid) |
 | First invoice for newly managed companies | `get_invoice_history_for_companies` for the target window, then the same call for the earlier comparison window with `companyIds` limited to the companies that appeared in the first result; `open` true for unpaid rows; `count` is capped at 200 without a short company list |
-| Supplier-invoice approval backlog | `get_invoice_approval_backlog` (per accountant, plus `withoutAccountant` for companies nobody is assigned to; `tripletexId` is the approve or reject id) and `get_unapproved_invoices_overview` with `companyIds` (narrow it if it reports too many rows); companies listed as unverified are unknown, not zero |
-| Team workload and stale inboxes | `get_team_performance` (`workloadScore`, `staleCompanies[]`) |
+| Supplier-invoice approval backlog | `get_unapproved_invoices_overview` with `companyIds` (narrow it if it reports too many rows); companies listed as unverified are unknown, not zero |
+| Company conversation workload | `get_portfolio_overview` for open conversations grouped by company |
 | The same case, task, conversation, meeting, post or practical information in many companies | `create_issues_for_companies`, `create_tasks_for_companies`, `create_conversations_for_companies`, `create_meetings_for_companies`, `create_feed_posts_for_companies`, `create_practical_info_for_companies` with `companyIds` and templates such as {{company.name}}; one preview, one `confirm_pending_write` |
 | Company master data in bulk (agreement dates, status) | `update_multiple_company_details` with `items[]` and `dryRun` true to validate; after approval the same `items` without `dryRun`, then `confirm_pending_write`. A company whose stored organisation number is invalid is refused by name (`items[n]`, company id) until that item carries a corrected `orgNr` |
 

@@ -7,6 +7,12 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-05
+
+### Changed
+
+- Portfolio sweeps use company-level conversation and invoice queues.
+
 ## [1.9.0] - 2026-12-04
 
 ### Added
