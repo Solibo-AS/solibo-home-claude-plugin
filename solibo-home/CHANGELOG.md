@@ -7,6 +7,12 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-06
+
+### Fixed
+
+- Clarify the listing icon release note.
+
 ## [1.9.2] - 2026-12-06
 
 ### Added
@@ -15,7 +21,7 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ### Fixed
 
-- Package the current Solibo Home logo at `.claude-plugin/icon.png` for Claude.
+- Correct the Claude listing icon packaging.
 
 ## [1.9.1] - 2026-12-05
 
