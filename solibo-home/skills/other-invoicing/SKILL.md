@@ -34,6 +34,9 @@ stop there. After explicit approval, call `confirm_pending_write` with only `pre
 - For mass invoices, use `search_ad_hoc_invoice_groups` and `get_ad_hoc_invoice_lines`. Use
   `update_ad_hoc_invoice_lines` to change or remove lines and `delete_ad_hoc_invoice_group` to
   remove a whole group before it is invoiced. Review the exact group and lines in the preview.
+- For a draft PDF, use `get_invoice_plan_preview_pdf` for a plan customer or
+  `get_ad_hoc_invoice_preview_pdf` with the exact zero-based position in the portal's full group preview.
+  Present `markdownLink`.
 - Attach PDF files when creating an invoice or use `update_invoice_attachments` on a running plan
   or uninvoiced group. Send file references through `files`, up to five PDFs, 5 MB each and 10 MB
   total. If the client cannot provide a supported file reference, direct the user to attach the

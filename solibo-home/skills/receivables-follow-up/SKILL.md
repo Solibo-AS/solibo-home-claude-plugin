@@ -14,7 +14,8 @@ description: "Work through overdue customer invoices and customer debt in Solibo
 2. For one customer, pass the company ID and the customer's `customerType` and `customerId`
    to `get_customer_overdue_invoice_details`. Use `invoiceIds` only when selecting the invoices
    for the restansebrev. Summarize the returned letter lines and total. The letter is a read-only
-   preview, and its PDF opens in the portal.
+   preview. For a PDF, use `get_overdue_claim_letter_pdf` with the same customer and invoice
+   selection, and present `markdownLink`.
 3. Use `get_customer_invoices` for the customer's produced invoices or `get_invoice_payments`
    to check payments on a specific invoice. Keep amounts invoiced, paid and still outstanding
    distinct. Use `get_customer_ledger` to find open claims, claimable debts and the reasons
