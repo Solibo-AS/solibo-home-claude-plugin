@@ -9,6 +9,9 @@ Work on one company at a time: resolve it and call `set_working_company`, then o
 questions across many companies belong to the portfolio-sweeps skill; the one cross-company read that fits
 here is `get_unapproved_invoices_overview`.
 
+Use other invoicing for scheduling customer charges, and receivables follow-up for overdue
+customer invoices, collection changes, credits and claims.
+
 Use common costs for regular common-cost invoice plans and other invoicing for separate customer
 charges. Use receivables follow-up for overdue invoices, collection changes, credits and claims.
 Use payment allocation to handle an incoming payment or correct its allocation. Use the invoicing
@@ -50,6 +53,13 @@ The usual monthly set is `search_expenses`, `get_accounting_overview`, `get_invo
   `companyScopeResolved` is false, search again with one company before `get_expense` or any decision.
 - `get_invoices` lists supplier invoices: `archive` false is the approval queue, a `year` implies the
   archive (0 means every year). `tripletexId` is the id that approve and reject take.
+- To download a supplier invoice PDF, call `get_supplier_invoice_pdf` with the same `companyId`
+  and the row's `tripletexId` as `tripletexInvoiceId`. Present `markdownLink` directly. The link
+  expires after ten minutes and Solibo Home checks access when opened.
+- For selected produced invoices of one company, use `get_selected_invoice_pdfs` with their
+  `invoiceIds`. The ZIP contains the latest reminder for each invoice that has one, or the original.
+- For an owner's tax letter (gjenpartsbrev), use `get_third_party_information_letter_pdf` with
+  the section and person plus reporting year or job ID. Present `markdownLink`.
 - Produced customer invoices: `get_company_invoice_history` with `periodStart` and `periodEnd`, or
   `get_invoice_history_for_companies` with `companyIds`; `open` true for unpaid. Cursors may start with
   "portfolio:", pass them back unchanged. `get_invoice_payments` lists the payments of one customer invoice

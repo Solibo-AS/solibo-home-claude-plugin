@@ -64,6 +64,8 @@ is filled only when the meeting has been closed.
 - `update_meeting_participants` replaces the bucket you pass (`participantIds`, `guestParticipantIds`,
   `externalParticipants`); omitted buckets are kept, an empty list clears one. Added or removed people
   may be emailed if the meeting was already notified.
+- For a summons PDF in planning or after the summons has been sent, use `get_meeting_summons_pdf`
+  with the meeting ID and present `markdownLink`.
 - `send_meeting_summons` (optional `comment`) emails every participant of the meeting: board members,
   guests and external participants alike. Its preview names the recipients and their number; show that
   list so the user approves the whole audience. It is a communication preview confirmed with
