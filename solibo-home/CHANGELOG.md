@@ -7,6 +7,13 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-10
+
+### Fixed
+
+- The ChatGPT release notes describe reopening invoices closed by hand instead of repeating 1.9.1's.
+- Restore the 1.9.2 and 1.9.3 changelog entries, which were released only in the public repository.
+
 ## [1.10.0] - 2026-12-10
 
 ### Added
@@ -17,6 +24,22 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 ### Changed
 
 - Closing an invoice for manual handling stops reminders, interest and collection until the invoice is reopened, no longer permanently.
+
+## [1.9.3] - 2026-12-06
+
+### Fixed
+
+- Clarify the listing icon release note.
+
+## [1.9.2] - 2026-12-06
+
+### Added
+
+- Guide users through PDF downloads and previews for invoices, meeting summons, tax letters, and overdue notices.
+
+### Fixed
+
+- Correct the Claude listing icon packaging.
 
 ## [1.9.1] - 2026-12-05
 
