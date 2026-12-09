@@ -7,21 +7,16 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
-## [1.9.3] - 2026-12-06
-
-### Fixed
-
-- Clarify the listing icon release note.
-
-## [1.9.2] - 2026-12-06
+## [1.10.0] - 2026-12-10
 
 ### Added
 
-- Guide users through PDF downloads and previews for invoices, meeting summons, tax letters, and overdue notices.
+- Receivables follow-up covers reopening an invoice closed by hand, with the user's choice of whether the closed days count as a pause in the overdue process; without a pause, the preview lists every reminder or Kravia handoff that goes out right away with its fee.
+- Payment allocation covers a payment whose KID invoice was closed by hand: reopen it with `reopen_payment_kid_invoice`, then allocate.
 
-### Fixed
+### Changed
 
-- Correct the Claude listing icon packaging.
+- Closing an invoice for manual handling stops reminders, interest and collection until the invoice is reopened, no longer permanently.
 
 ## [1.9.1] - 2026-12-05
 
