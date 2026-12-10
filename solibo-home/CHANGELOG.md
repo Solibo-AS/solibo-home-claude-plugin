@@ -7,6 +7,12 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.10.2] - 2026-12-10
+
+### Fixed
+
+- The Claude bundle carries the listing logo once. Publishing replaces the whole plugin folder, so a file dropped from the plugin no longer stays behind in the public repository.
+
 ## [1.10.1] - 2026-12-10
 
 ### Fixed
