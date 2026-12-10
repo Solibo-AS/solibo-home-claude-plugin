@@ -7,6 +7,13 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.10.3] - 2026-12-10
+
+### Fixed
+
+- The listing logo sits where the Claude directory looks for a plugin icon, the one place it accepts an image in a plugin without a published version.
+- The Claude plugin carries only Claude's files; the ChatGPT manifest ships in the ChatGPT package alone.
+
 ## [1.10.2] - 2026-12-10
 
 ### Fixed

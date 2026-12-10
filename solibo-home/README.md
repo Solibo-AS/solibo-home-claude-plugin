@@ -7,15 +7,9 @@ and conversations. Changes are saved only after you confirm, and the assistant
 sees only what your account may see.
 
 The plugin bundles the hosted Solibo Home MCP server with the skills that teach
-the assistant how to use it. One folder serves both hosts; it is published whole
-to the `solibo-home/` folder of the public repository
-`Solibo-AS/solibo-home-claude-plugin`, which the Claude directory lists, and zipped for the ChatGPT plugin directory:
-
-| File | Host |
-|------|------|
-| `.claude-plugin/plugin.json`, `.mcp.json` | Claude (claude.ai, desktop, Cowork, Claude Code) |
-| `plugin.json`, `mcp.json`, `assets/` | ChatGPT and Codex (Agent Plugins manifest) |
-| `skills/<name>/SKILL.md` | Both |
+the assistant how to use it. The Claude plugin is this folder: its manifest is
+`.claude-plugin/plugin.json`, the server is in `.mcp.json`, and the skills are
+under `skills/`. It works in claude.ai, Claude Desktop, Cowork and Claude Code.
 
 The plugin does not ship credentials. Each host discovers OAuth from
 `https://mcp.home.solibo.no` and prompts each user to sign in with their own
@@ -59,9 +53,9 @@ the plugin from **Customize > Plugins** and connect the server on its
 
 ## Use in ChatGPT
 
-The same folder is submitted to the ChatGPT plugin directory as a ZIP of the
-Agent Plugins files (`plugin.json`, `mcp.json`, `README.md`, `skills/`,
-`assets/`). Skills are part of the uploaded package; ChatGPT does not fetch them
+The ChatGPT plugin is built separately from the same skills, with its own
+Agent Plugins manifest, and submitted to the ChatGPT plugin directory as a ZIP.
+Skills are part of the uploaded package; ChatGPT does not fetch them
 from the server at runtime, so every skill change ships as a new plugin version.
 The build script, the catalogue test and the publishing workflow live in the
 Solibo Home MCP service repository, which is the source of truth for this
