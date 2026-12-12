@@ -21,7 +21,7 @@ tool and one confirmation.
    time; a bare date is the
    start of that Oslo day; `updatedSince` is the one for "what changed since"), `readByCurrentUser`,
    `latestPublicMessageSide` (NON_BOARD means a board reply is due), `folderId`, `categoryIds`,
-   `orderBy` (default LATEST_ACTIVITY_AT, newest first), `count` (default 25). Follow `paging.next` only as
+   `orderBy` (default LATEST_ACTIVITY_AT, newest first), `count` (default 25). Follow the `next` token in `paging` only as
    far as the question needs; do not page through thousands of threads to answer "what is going on".
 4. Across all of the user's companies, `get_my_conversations` groups by company; set `unread` to true for
    new mail and keep the same value while paging.
@@ -111,4 +111,4 @@ Counts first (new, in progress, done), then the threads that need a reply with t
 wrote last, then the suggested action per thread. Say when the list is a sample and when a thread was
 summarised from truncated previews.
 
-`references/tool-notes.md` lists the arguments and result fields of every tool named here.
+The [tool notes](references/tool-notes.md) list the arguments and result fields of every tool named here.

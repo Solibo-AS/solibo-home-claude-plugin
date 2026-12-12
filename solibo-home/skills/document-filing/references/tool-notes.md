@@ -7,7 +7,7 @@ PRIVATE, PROJECT, ROUTINE, SETTLEMENT, SETTLEMENT_CUSTOM_COST, SUPPLIER_FOR_COMP
 
 | Tool | Kind | Required | Optional | Result fields to use |
 |---|---|---|---|---|
-| `search_documents` | read | none | `companyIds`, `search`, `type[]`, `createdAtFrom`, `createdAtTo`, `count` (100), `pageToken` | `items[].{id,sourceDocumentId,companyId,displayName,fileName,type,isDirectory,parentId,belongsToId,createdAt,childCount,searchMatch.{matchedIn,snippets},directLinkTool}`, `paging.next` |
+| `search_documents` | read | none | `companyIds`, `search`, `type[]`, `createdAtFrom`, `createdAtTo`, `count` (100), `pageToken` | `items[].{id,sourceDocumentId,companyId,displayName,fileName,type,isDirectory,parentId,belongsToId,createdAt,childCount,searchMatch.{matchedIn,snippets},directLinkTool}`, `next` in `paging` |
 | `browse_document_folder` | read | `companyId`, `documentType` | `parentId`, `belongsToId`, `isDirectory`, `count`, `pageToken` | same item fields |
 | `list_document_types` | read | none | none | `items[].type` |
 | `get_document_metadata` | read | `companyId`, `documentId` | `fileName`, `displayName` | `url`, `markdownLink`, `mediaType`, `textExtractionStatus` |

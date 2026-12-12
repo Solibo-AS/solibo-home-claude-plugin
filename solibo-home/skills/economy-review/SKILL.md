@@ -45,7 +45,7 @@ The usual monthly set is `search_expenses`, `get_accounting_overview`, `get_invo
 - `search_accounting_entries` for the lines behind a figure: same period arguments, `companyId` (integer),
   `accountNumbers` (1000 to 9999), `projectIds`, `departmentIds` or `supplierIds` (one company only),
   `search` of 3 to 100 characters matching account, project, department or supplier names, not voucher
-  text. Pages hold at most 100 rows: follow `paging.next`. Do not page through everything to compute a total
+  text. Pages hold at most 100 rows: follow the `next` token in `paging`. Do not page through everything to compute a total
   that the overview already gives.
 - `get_accounting_project` for one project; `projectId` comes from `dimensions[].id` in the overview.
 - `search_expenses` with `status` FOR_APPROVAL, APPROVED or REJECTED and `dateOfPurchaseFrom` or
@@ -140,4 +140,4 @@ A table with period, currency, actual, budget and variance where available; the 
 decisions waiting with ids and amounts; then what could not be read. Never present unverified or
 unavailable data as zero.
 
-`references/tool-notes.md` lists the arguments and result fields of every tool named here.
+The [tool notes](references/tool-notes.md) list the arguments and result fields of every tool named here.

@@ -35,7 +35,7 @@ jobs:
             .homepage == "https://mcp.solibo.no" and
             .repository == "https://github.com/Solibo-AS/solibo-home-claude-plugin" and
             .defaultEnabled == false and
-            .mcpServers == "./.mcp.json"
+            (has("mcpServers") | not)
           ' .claude-plugin/plugin.json
           jq -e '
             (.mcpServers | keys) == ["solibo-home"] and

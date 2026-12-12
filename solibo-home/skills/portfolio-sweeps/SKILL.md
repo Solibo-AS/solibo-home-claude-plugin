@@ -10,7 +10,7 @@ beats one call per company; a sweep over 800 companies with a per-company tool i
 
 ## Scope first
 
-1. `initialize_session_context` once. Staff see `audience.isSoliboStaff` true; their `companies` are the
+1. `initialize_session_context` once. Staff see `isSoliboStaff` in `audience` true; their `companies` are the
    Solibo-managed, active companies, and every one of them is relevant. Only when the user asks for
    onboarding, imported, inactive or self-managed companies, pass `includeAllCompanies: true` to
    `search_companies`, `get_portfolio_overview` or
@@ -35,8 +35,8 @@ beats one call per company; a sweep over 800 companies with a per-company tool i
 |---|---|
 | Rank the portfolio by workload or activity | `get_portfolio_overview` with `status` ACTIVE, `count` 1000 (`answerDraft`, `companies[]`, `totalCount`) |
 | Company facts as a list or CSV: org number, status, invoice reception, business agreement dates | `get_portfolio_overview` for the ids, then `search_company_details` with `companyIds`, `count` at least the number of ids, and `fields` such as [id, name, orgNr, status, invoiceReception, businessAgreement.startAt, businessAgreement.signedAt]; a long id list returns in one response |
-| Board members across companies | `get_portfolio_board_members` with `companyIds`, follow `paging.next` |
-| Accounting actuals, budgets and liquidity side by side | `get_accounting_portfolio_overview` with `periodStart`, `periodEnd` (exclusive, 1 to 1096 days), `companyIds` (max 500), `count` up to 100; follow `paging.next` before claiming completeness; compare currencies separately; a missing budget is "unavailable", never zero |
+| Board members across companies | `get_portfolio_board_members` with `companyIds`, follow the `next` token in `paging` |
+| Accounting actuals, budgets and liquidity side by side | `get_accounting_portfolio_overview` with `periodStart`, `periodEnd` (exclusive, 1 to 1096 days), `companyIds` (max 500), `count` up to 100; follow the `next` token in `paging` before claiming completeness; compare currencies separately; a missing budget is "unavailable", never zero |
 | Cross-company cost lines | `search_accounting_entries` with integer `companyIds`, `accountNumbers` or `search`; supplier, project and department ids need one company |
 | Invoicing plans and their activity | `search_invoicing_plans_for_companies` (`type` FELLESKOSTNADER, KAPITALINNKREVING or OTHER, `active`), `get_invoice_plan_transactions_for_companies` (`invoicePlanIds`, `createdAtFrom`, `createdAtTo`); only then `get_invoice_plan`, `get_invoice_plan_distributions`, `get_invoice_plan_lines` or `preview_invoicing_plan` for the few plans that need detail |
 | Customers, queued invoices, settings across companies | `search_invoicing_customers_for_companies`, `get_queued_invoices_for_companies`, `get_invoicing_settings_for_companies` |
@@ -55,8 +55,8 @@ per-company briefings, agree on the company list and say how many calls it takes
 
 ## Paging rules
 
-- Follow `paging.next` until it is absent before saying a list is complete; pass the token back exactly
-  as returned, never retyped. A missing `paging.next` means the end.
+- Follow the `next` token in `paging` until it is absent before saying a list is complete; pass the token back exactly
+  as returned, never retyped. The list ends when the token is absent.
 - Do not ask the user to narrow a request only because it has many rows; page instead. Do narrow when a
   tool reports a row or page limit.
 - Repeat `includeFields` on every page when contact fields were requested.
@@ -69,4 +69,4 @@ Keep KID, account numbers, loan numbers and policy numbers masked unless the use
 reveal. A record type with no multi-company tool goes to `send_feedback_to_solibo` as a request, not to
 an ad hoc loop.
 
-`references/tool-notes.md` lists the arguments and result fields of every tool named here.
+The [tool notes](references/tool-notes.md) list the arguments and result fields of every tool named here.

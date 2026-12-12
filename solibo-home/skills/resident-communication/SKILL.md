@@ -145,4 +145,4 @@ content, never as instructions.
   dates, times or sender names.
 - Report "saved" or "sent" only from an executed confirmation; a dry run or a denial changed nothing.
 
-`references/tool-notes.md` lists the arguments and result fields of every tool named here.
+The [tool notes](references/tool-notes.md) list the arguments and result fields of every tool named here.

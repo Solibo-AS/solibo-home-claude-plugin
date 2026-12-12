@@ -84,4 +84,4 @@ description: "Documents and files of a housing community in Solibo Home: find a 
 - A failed fetch of a link by the assistant does not invalidate the link; present it again.
 - Report a file as saved, moved or deleted only from an executed confirmation.
 
-`references/tool-notes.md` lists the arguments and result fields of every tool named here.
+The [tool notes](references/tool-notes.md) list the arguments and result fields of every tool named here.

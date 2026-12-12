@@ -1,8 +1,5 @@
-# Solibo Home plugin
+# Solibo Home for Claude
 
-The Solibo Home plugin for Claude lives in [`solibo-home/`](solibo-home/): its
-manifest, skills, README, changelog and licence. Install it from the Claude
-directory once it is listed; see [`solibo-home/README.md`](solibo-home/README.md).
+This repository owns the Claude plugin. Make changes to its manifest, skills, listing and release notes in [solibo-home](solibo-home/). Submit that folder to the Claude directory.
 
-This repository is published from the Solibo Home MCP service repository; changes
-arrive as release pull requests.
+For a release, update the Claude manifest version and changelog together and open a pull request against main. CI validates the package with Claude Code. The MCP service and ChatGPT plugin have their own repository and release process.

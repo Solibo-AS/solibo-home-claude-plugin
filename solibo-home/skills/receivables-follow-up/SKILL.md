@@ -31,7 +31,7 @@ Use `search_portfolio_claims` for OPEN claims or CLOSED claims that were paid or
 Use `search_collection_cases` for invoices and claims with a collection provider. ACTIVE and
 CLOSED describe the provider case. The separate `open` field describes the invoice. Pass the
 selected `companyId` or `companyIds`. Keep provider references masked and unknown outstanding
-amounts unknown. For complete results follow `paging.next` with the same company selection and
+amounts unknown. For complete results follow the `next` token in `paging` with the same company selection and
 state, even when a page is empty. The backend supplies no portfolio total.
 
 ## Prepare the requested action

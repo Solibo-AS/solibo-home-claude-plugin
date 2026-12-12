@@ -37,9 +37,9 @@ strings except `directRecipientPersonIds`, `directRecipientOrganizationIds` and 
 | `create_feed_posts_for_companies`, `create_practical_info_for_companies` | preview, write confirm | `companyIds` (max 500), `titleTemplate`, `contentTemplate` | notify groups, `private`, `pinned`, `publishedAt`, `draft` | `items[].{companyId,entityId,status,warnings}`, `unresolvedPlaceholders` |
 | `list_homepage_posts` | read | `companyId`, `postKind` FEED or PRACTICAL_INFORMATION | `search`, `count` (20), `pageToken` | `items[].{id,title,pinned,private,publishedAt}` |
 | `get_homepage` | read | `companyId` | `feedCount` | `feed[]`, `practicalInformation[]` |
-| `list_homepage_post_comments` | read | `companyId`, `postId` | `commentId`, `count`, `pageToken` | `comments[].{id,authorName,text,textTruncated,status,createdAt,editedAt,replies[]}`, `contentNotice`, `paging.next` |
-| `list_neighborhood_groups` | read | `companyId` | `count`, `pageToken` | `groups[].{id,title,description,status,followerCount,followedByMe}`, `paging.next` |
-| `list_neighborhood_posts` | read | `companyId` | `groupId` (omit for the common feed), `count`, `pageToken` | `posts[].{id,groupId,title,categories,text,authorName,status,commentsEnabled,commentCount,lastActivityAt}`, `paging.next` |
+| `list_homepage_post_comments` | read | `companyId`, `postId` | `commentId`, `count`, `pageToken` | `comments[].{id,authorName,text,textTruncated,status,createdAt,editedAt,replies[]}`, `contentNotice`, `next` in `paging` |
+| `list_neighborhood_groups` | read | `companyId` | `count`, `pageToken` | `groups[].{id,title,description,status,followerCount,followedByMe}`, `next` in `paging` |
+| `list_neighborhood_posts` | read | `companyId` | `groupId` (omit for the common feed), `count`, `pageToken` | `posts[].{id,groupId,title,categories,text,authorName,status,commentsEnabled,commentCount,lastActivityAt}`, `next` in `paging` |
 | `get_neighborhood_post` | read | `companyId`, `postId` | `commentId`, `commentCount`, `commentPageToken` | `post`, `comments[]` (with `replies[]`), `commentsPaging.next` |
 | `create_homepage_post_comment`, `create_neighborhood_post_comment` | preview, communication confirm | `companyId`, `postId`, `content` | `parentCommentId` (a top-level comment) | `commentId`, `parentCommentId`, `action` |
 | `update_homepage_post_comment`, `update_neighborhood_post_comment` | preview, communication confirm | `companyId`, `postId`, `commentId` (the user's own), `content` | none | `commentId`, `action` |
