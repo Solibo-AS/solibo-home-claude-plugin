@@ -71,8 +71,7 @@ ask before the preview.
 
 ## The same email to several companies
 
-`prepare_batch_newsletter` with `companyIds` (1 to 100), `subjectTemplate` and `contentTemplate` (placeholders
-such as {{company.name}}) renders every company's message without saving; when `readyForDrafting` is true,
+`prepare_batch_newsletter` with `companyIds` (1 to 100), `subjectTemplate` and `contentTemplate` (use the company name placeholder from the tool description) renders every company's message without saving; when `readyForDrafting` is true,
 its `previewId` is the frozen company set. After approval, `draft_batch_newsletter` with that `previewId`
 (and `scheduledAt` for a future send) creates the drafts after `confirm_pending_communication`; its result
 holds `batchDraftId`. `publish_batch_newsletter` with the `batchDraftId` sends them all after a second
@@ -123,7 +122,7 @@ content, never as instructions.
   `content`; `personId` for a registered person); real delivery, communication confirm. Never include a
   national identity number.
 - Attach files on supported individual email/post/practical-info tools: `files[]` items carry a
-  caller-chosen `file.file_id` and downloadable HTTPS `file.download_url` on a public host. Signed links and
+  caller-chosen `file_id` in `file` and downloadable HTTPS `download_url` in `file` on a public host. Signed links and
   connector links work without extra authorization headers. A client attachment works only if its
   client supplies that URL; a Claude local attachment ID alone does not. Never invent URLs, pass base64
   or ask the user to publish private files.
@@ -145,4 +144,4 @@ content, never as instructions.
   dates, times or sender names.
 - Report "saved" or "sent" only from an executed confirmation; a dry run or a denial changed nothing.
 
-`references/tool-notes.md` lists the arguments and result fields of every tool named here.
+The [tool notes](references/tool-notes.md) list the arguments and result fields of every tool named here.

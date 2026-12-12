@@ -1,19 +1,19 @@
 # Solibo Home plugin
 
-Use Solibo Home in Claude and ChatGPT with your own account. Board members and
+Use Solibo Home in Claude with your own account. Board members and
 property managers can review issues, meetings, documents and invoices for their
 housing communities; residents can find practical information, their invoices
 and conversations. Changes are saved only after you confirm, and the assistant
 sees only what your account may see.
 
-The plugin bundles the hosted Solibo Home MCP server with the skills that teach
-the assistant how to use it. The Claude plugin is this folder: its manifest is
-`.claude-plugin/plugin.json`, the server is in `.mcp.json`, and the skills are
-under `skills/`. It works in claude.ai, Claude Desktop, Cowork and Claude Code.
+Sign in with your Solibo Home account when prompted. The plugin uses the same
+permissions you have in Solibo Home.
 
-The plugin does not ship credentials. Each host discovers OAuth from
-`https://mcp.home.solibo.no` and prompts each user to sign in with their own
-Solibo Home account.
+## Try it
+
+- “Give me a board briefing for the housing community I manage.”
+- “Which board meeting is next, and what still needs preparation?”
+- “Show me a preview of a newsletter about lift maintenance for the board to review.”
 
 ## Skills
 
@@ -37,62 +37,22 @@ before a change, and the shape of the answer.
 | `document-filing` | Find, read, download, upload, rename and move documents |
 | `supplier-register` | Suppliers and supplier contacts, including imports from accounting entries |
 
-## Install in Claude
+## Data and permissions
 
-After approval in the Claude directory or the community marketplace:
+Claude sends the arguments needed for your request to the hosted Solibo Home service.
+Solibo Home checks your account permissions and returns the requested records or a preview.
+Review the company, recipients and proposed changes before confirming. For a new
+attachment, preparing the preview can transfer and temporarily store the file before
+you confirm saving or sending it. Solibo Home records audit information for sensitive
+reads and changes. Read the [connector privacy policy](https://mcp.home.solibo.no/privacy)
+for details.
 
-```text
-/plugin marketplace add anthropics/claude-plugins-community
-/plugin install solibo-home@claude-community
-```
+## Troubleshooting
 
-The plugin is disabled immediately after installation. Enable it in `/plugin`,
-then open `/mcp` and authenticate the `solibo-home` server. In claude.ai, add
-the plugin from **Customize > Plugins** and connect the server on its
-**Connectors** tab.
-
-## Use in ChatGPT
-
-The ChatGPT plugin is built separately from the same skills, with its own
-Agent Plugins manifest, and submitted to the ChatGPT plugin directory as a ZIP.
-Skills are part of the uploaded package; ChatGPT does not fetch them
-from the server at runtime, so every skill change ships as a new plugin version.
-The build script, the catalogue test and the publishing workflow live in the
-Solibo Home MCP service repository, which is the source of truth for this
-package.
-
-## Permissions and safety
-
-- Solibo Home remains the source of truth for data and permissions.
-- Read access requires the `solibo.mcp/read` OAuth scope.
-- Changes require `solibo.mcp/write`; resident communications require
-  `solibo.mcp/communicate`.
-- Sensitive changes and communications use preview and confirmation flows
-  before anything is saved, sent, or published.
-- The plugin sends your requests and the assistant's tool calls to
-  `https://mcp.home.solibo.no` under your own account. It stores nothing itself.
-- Production currently provides tools only; interactive MCP Apps are not
-  enabled.
-
-## Local validation
-
-From this folder, with Claude Code 2.1.281 or newer (older versions warn about
-the directory listing fields such as `icon`, and `--strict` turns that into a
-failure):
-
-```sh
-claude plugin validate . --strict
-```
-
-For a local smoke test in Claude Code:
-
-```sh
-claude --plugin-dir .
-```
-
-Then run `/mcp` in Claude Code and authenticate the `solibo-home` server. The
-service repository also runs a test that checks every tool a skill names against
-the tool catalogue and that the two manifests describe the same plugin and server.
+If Claude asks you to connect, sign in with the account you use for Solibo Home.
+If a housing community is missing, check whether you can open it with the same
+account in Solibo Home. If a change has an uncertain outcome, check the record in
+Solibo Home before trying again. For help, contact [Solibo support](https://www.solibo.no/kontakt).
 
 ## Licence and trademarks
 
@@ -102,10 +62,3 @@ Solibo Home service or the MCP server, which stay behind each user's own account
 "Solibo" and "Solibo Home" are trademarks of Solibo AS. The MIT License grants no
 rights to those names: do not use them to name or brand a derived plugin, and do
 not present a derived plugin as published by Solibo AS.
-
-## Published behavior
-
-- The plugin is disabled by default in Claude Code so users explicitly opt in
-  before Claude connects to Solibo Home.
-- The bundled MCP server uses the remote HTTP transport.
-- Solibo Home OAuth scopes and user permissions continue to gate tool access.

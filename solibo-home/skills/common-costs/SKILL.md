@@ -20,7 +20,7 @@ the requested date as `at`, or use `forced` true for a hypothetical run. It read
 and any saved revisions in force on that date. Label estimates for proposed edits that have yet to
 be saved. Check `blocked`, `issues`, and `notice` before reporting the result. A payer can be
 billed for multiple sections. Use `lineGroups` for the section breakdown, and use the payer
-row's `total` once when adding up the run. Follow `paging.next` with the same date and forced
+row's `total` once when adding up the run. Follow the `next` token in `paging` with the same date and forced
 setting when a complete list is needed.
 
 ## Prepare a change

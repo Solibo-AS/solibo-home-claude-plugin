@@ -7,6 +7,12 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [1.10.4] - 2026-12-12
+
+- Added example requests, troubleshooting and guidance on attachment previews to the listing.
+
+- Simplified the sign-in guidance and clarified how to read nested result fields in skills.
+
 ## [1.10.3] - 2026-12-10
 
 ### Fixed
@@ -216,9 +222,7 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
   communication, meeting agenda, economy review, portfolio sweeps (staff),
   document filing and supplier register. They encode the tool sequences,
   checks and paging rules that the server instructions used to carry.
-- An Agent Plugins manifest (`plugin.json`, `mcp.json`, `assets/`) so the same
-  folder packages the ChatGPT plugin; `scripts/package-chatgpt-plugin.sh`
-  builds the submission ZIP.
+- Added a separate submission package for ChatGPT using the same skills.
 - `PluginSkillsContractTest` keeps the skills in step with the tool catalog.
 - `LICENSE` (MIT) and a `license` field in both manifests, as the Claude
   directory requires, with a trademark note in the README.
@@ -238,6 +242,6 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 - Initial Claude Code plugin for the hosted Solibo Home MCP server.
 - OAuth discovery through the production MCP endpoint.
-- Disabled-by-default installation with permission-gated read, write, and
+- Disabled by default with permission-gated read, write, and
   resident-communication capabilities.
 

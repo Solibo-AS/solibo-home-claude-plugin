@@ -10,7 +10,7 @@ description: "Handle incoming payments in Solibo Home (Innbetalinger). Use to in
 - Use `search_payment_sources` across accessible companies or with the requested company scope. Pass a
   date range, payer, KID or state when known. The default lists payments that need handling. Set
   `unprocessedOnly` false when looking for a settled or reversed payment without a state filter. Follow
-  `paging.next` for complete results. Resolve an ambiguous match by company, amount, date, payer and the masked receiving account when available.
+  the `next` token in `paging` for complete results. Resolve an ambiguous match by company, amount, date, payer and the masked receiving account when available.
 - Pass the row's `companyId` and payment source ID to `get_payment_source`. Inspect the payment's
   workflow state, allocation history and KID match. Use `candidates` true for eligible invoices and
   their outstanding amounts. If `moreCandidates` is true, narrow by invoice number or by the payer's

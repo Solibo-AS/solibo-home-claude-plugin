@@ -1,7 +1,7 @@
 {
   "name": "solibo-home",
   "displayName": "Solibo Home",
-  "version": "1.10.3",
+  "version": "1.10.4",
   "description": "Use Solibo Home with your own account. Board members and property managers can review issues, meetings, documents and invoices for their housing communities; residents can find practical information, their invoices and conversations. Changes are saved only after you confirm, and the assistant sees only what your account may see.",
   "author": {
     "name": "Solibo AS",
@@ -11,7 +11,7 @@
   "repository": "https://github.com/Solibo-AS/solibo-home-claude-plugin",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://home.solibo.no/",
+  "documentationUrl": "https://github.com/Solibo-AS/solibo-home-claude-plugin/blob/main/solibo-home/README.md",
   "supportUrl": "https://www.solibo.no/kontakt",
   "privacyPolicyUrl": "https://mcp.home.solibo.no/privacy",
   "termsOfServiceUrl": "https://home.solibo.no/privacy/",
@@ -21,6 +21,5 @@
     "property-management",
     "solibo"
   ],
-  "defaultEnabled": false,
-  "mcpServers": "./.mcp.json"
+  "defaultEnabled": false
 }

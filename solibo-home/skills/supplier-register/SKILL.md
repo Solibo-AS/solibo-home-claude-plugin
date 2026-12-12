@@ -76,4 +76,4 @@ not on the supplier.
 A table of suppliers with organisation number and categories; for an import, three lists: linked already,
 to create, and unresolved names. Report a supplier as added only from an executed confirmation.
 
-`references/tool-notes.md` lists the arguments and result fields of every tool named here.
+The [tool notes](references/tool-notes.md) list the arguments and result fields of every tool named here.

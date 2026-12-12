@@ -10,7 +10,7 @@ description: "Board meetings (styremøter, årsmøter) in a housing community in
 1. Resolve the company; `set_working_company` for a session about one company.
 2. `search_meetings` with `companyId`; results come newest planned start first, so the nearest meeting is
    last. For "the next meeting" pass `meetingDateFrom` today and `meetingDateTo` a few months ahead, follow
-   `paging.next` if present, and pick the row with the earliest future `plannedStartAt`. `status` filters
+   the `next` token in `paging` if present, and pick the row with the earliest future `plannedStartAt`. `status` filters
    take raw values (PLANNING, NOTIFIED, IN_PROGRESS, TO_SIGN, SIGNED). The user often knows the date, not
    the id.
 3. `get_meeting_prep` with `meetingId` is the briefing: `meeting`, `agendaIssues[]` (issue id, title,
@@ -51,7 +51,7 @@ and `reopen_issue`.
 `update_issue_report` (protocol text) and `update_issue_conclusion` (`resolution`) only work while the
 case is on the agenda of a meeting that is not closed: Solibo Home stores both on that meeting's agenda
 row. A closed case, or one on no agenda, is refused with the reason. Read them back with `get_issue`
-(`currentMeeting.report`, `currentMeeting.resolution`) or `get_meeting` (`issues[]`); `lastResolution`
+(the `report` and `resolution` fields of `currentMeeting`) or `get_meeting` (`issues[]`); `lastResolution`
 is filled only when the meeting has been closed.
 
 ## Create or change a meeting
@@ -109,4 +109,4 @@ Follow-up to-dos that are not cases go in `create_task` (`title`, `dueDate` as a
 - Ask for the missing meeting, time, case text or responsible person before the preview; never invent them.
 - Report the item as added only after an executed confirmation; a DRY_RUN result changed nothing.
 
-`references/tool-notes.md` lists the arguments and result fields of every tool named here.
+The [tool notes](references/tool-notes.md) list the arguments and result fields of every tool named here.

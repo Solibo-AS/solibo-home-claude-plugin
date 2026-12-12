@@ -7,7 +7,7 @@ are person ids. Write tools return a preview; confirm with `confirm_pending_writ
 
 | Tool | Required | Optional | Result fields to use |
 |---|---|---|---|
-| `search_meetings` | none | `companyId`, `companyIds`, `search`, `status` [PLANNING, NOTIFIED, IN_PROGRESS, TO_SIGN, SIGNED], `meetingDateFrom`, `meetingDateTo`, `count` (100), `pageToken` | `items[].{id,companyId,title,status,plannedStartAt,plannedEndAt,location,issueCount}` newest planned start first, `paging.next` |
+| `search_meetings` | none | `companyId`, `companyIds`, `search`, `status` [PLANNING, NOTIFIED, IN_PROGRESS, TO_SIGN, SIGNED], `meetingDateFrom`, `meetingDateTo`, `count` (100), `pageToken` | `items[].{id,companyId,title,status,plannedStartAt,plannedEndAt,location,issueCount}` newest planned start first, `next` in `paging` |
 | `get_meeting_prep` | `companyId`, `meetingId` | none | `meeting.{id,title,status,plannedStartAt,participantSummary}`, `agendaIssues[].{issueId,title,status,responsibleName,description}`, `recentConversations[]`, `boardSummary`, `answerGuidance` |
 | `get_meeting` | `companyId`, `meetingId` | `includeFields` | `participants[].{id,personId,name,role,isGuest,rsvp,attended,signedAt}`, `externalParticipants[]`, `issues[].{id,title,status,sequence}`, `reportId` |
 | `create_meeting` | `title`, `plannedStartAt`, `plannedEndAt` | `companyId`, `location` | `id`, `status` |

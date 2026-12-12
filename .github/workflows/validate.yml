@@ -35,7 +35,7 @@ jobs:
             .homepage == "https://mcp.solibo.no" and
             .repository == "https://github.com/Solibo-AS/solibo-home-claude-plugin" and
             .defaultEnabled == false and
-            .mcpServers == "./.mcp.json"
+            (has("mcpServers") | not)
           ' .claude-plugin/plugin.json
           jq -e '
             (.mcpServers | keys) == ["solibo-home"] and
@@ -51,3 +51,20 @@ jobs:
           npx --yes
           @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}
           plugin validate . --strict
+
+      - name: Check the installed plugin
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-review-config
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+        run: |
+          market=$(mktemp -d)
+          mkdir -p "$market/.claude-plugin"
+          cp -R . "$market/solibo-home"
+          echo '{"name":"solibo-local-review","owner":{"name":"Solibo AS"},"plugins":[{"name":"solibo-home","source":"./solibo-home"}]}' > "$market/.claude-plugin/marketplace.json"
+          claude_cli() { npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" "$@"; }
+          claude_cli plugin marketplace add "$market"
+          claude_cli plugin install solibo-home@solibo-local-review
+          claude_cli plugin details solibo-home@solibo-local-review > "$RUNNER_TEMP/solibo-inventory"
+          skills=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)
+          grep -Eq "^  Skills \(${skills}\)" "$RUNNER_TEMP/solibo-inventory"
+          grep -Eq '^  MCP servers \(1\) +solibo-home( |$)' "$RUNNER_TEMP/solibo-inventory"
