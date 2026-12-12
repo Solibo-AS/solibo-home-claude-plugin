@@ -1,0 +1,3873 @@
+{
+  "tools": [
+    {
+      "name": "add_issue_to_meeting",
+      "description": "Add issue to meeting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "meetingId": {
+            "type": "string"
+          },
+          "issueId": {
+            "type": "string"
+          },
+          "beforeIndex": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "meetingId",
+          "issueId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_section_tag",
+      "description": "Add section tag.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "sectionId": {
+            "type": "string"
+          },
+          "tagName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "sectionId",
+          "tagName"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_section_tags",
+      "description": "Add section tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "sectionId": {
+            "type": "string"
+          },
+          "sectionIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tagNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "tagNames"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "approve_supplier_invoice",
+      "description": "Approve supplier invoice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "invoiceId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "invoiceId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "browse_document_folder",
+      "description": "Browse document folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentType": {
+            "type": "string",
+            "enum": [
+              "ISSUE",
+              "SUPPLIER_FOR_COMPANY",
+              "HOMEPAGE",
+              "POST",
+              "PRACTICAL_INFO",
+              "PRIVATE",
+              "FDV",
+              "BUILDING",
+              "PROJECT",
+              "BYLAWS",
+              "HOUSE_RULES",
+              "ECONOMY",
+              "EXPENSE",
+              "MEETING",
+              "ANNUAL_MEETING",
+              "CONVERSATION",
+              "NEIGHBORHOOD_GROUP",
+              "NEIGHBORHOOD_POST",
+              "COMMUNICATION_COMMENT",
+              "NEWSLETTER",
+              "ROUTINE",
+              "INSURANCE",
+              "LOAN",
+              "INVOICE",
+              "ADHOC",
+              "ECONOMIC_REPORT",
+              "SETTLEMENT",
+              "SETTLEMENT_CUSTOM_COST",
+              "MESSAGE",
+              "INTERNAL_MESSAGE",
+              "OTHER",
+              "TRASH"
+            ]
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "belongsToId": {
+            "type": "string"
+          },
+          "isDirectory": {
+            "type": "boolean"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "documentType"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "close_conversations",
+      "description": "Close conversations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "conversationIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "conversationIds"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "confirm_pending_communication",
+      "description": "Confirm pending communication.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "previewId": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "previewId",
+          "confirmed"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "confirm_pending_write",
+      "description": "Confirm pending write.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "previewId": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "previewId",
+          "confirmed"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_company_supplier",
+      "description": "Create company supplier.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "orgNr": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "orgNr"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_expense",
+      "description": "Create expense.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "account": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "dateOfPurchase": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "expenseTypeId": {
+            "type": "string"
+          },
+          "payableTo": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "account",
+          "amount",
+          "dateOfPurchase",
+          "expenseTypeId",
+          "payableTo"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_feed_post",
+      "description": "Create feed post.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "notifyEmailGroups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "BOARD_CHAIRS",
+                "BOARD_MEMBERS",
+                "BOARD_ALTERNATES",
+                "OWNERS",
+                "TENANTS",
+                "CO_HABITANTS",
+                "EXTERNALS"
+              ]
+            }
+          },
+          "notifySmsGroups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "BOARD_CHAIRS",
+                "BOARD_MEMBERS",
+                "BOARD_ALTERNATES",
+                "OWNERS",
+                "TENANTS",
+                "CO_HABITANTS",
+                "EXTERNALS"
+              ]
+            }
+          },
+          "private": {
+            "type": "boolean"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "sourceDocumentId": {
+                "type": "integer"
+              },
+              "fileId": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "imageDocumentId": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "inlineDocuments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                },
+                "slot": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slot",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "publishedAt": {
+            "type": "string"
+          },
+          "draft": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "content"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_internal_note",
+      "description": "Create internal note.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "documentIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "conversationId",
+          "content"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_issue",
+      "description": "Create issue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "responsibleId": {
+            "type": "string"
+          },
+          "meetingId": {
+            "type": "string"
+          },
+          "beforeIndex": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "title"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_practical_info",
+      "description": "Create practical info.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "notifyEmailGroups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "BOARD_CHAIRS",
+                "BOARD_MEMBERS",
+                "BOARD_ALTERNATES",
+                "OWNERS",
+                "TENANTS",
+                "CO_HABITANTS",
+                "EXTERNALS"
+              ]
+            }
+          },
+          "notifySmsGroups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "BOARD_CHAIRS",
+                "BOARD_MEMBERS",
+                "BOARD_ALTERNATES",
+                "OWNERS",
+                "TENANTS",
+                "CO_HABITANTS",
+                "EXTERNALS"
+              ]
+            }
+          },
+          "private": {
+            "type": "boolean"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          },
+          "image": {
+            "type": "object",
+            "properties": {
+              "sourceDocumentId": {
+                "type": "integer"
+              },
+              "fileId": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "imageDocumentId": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "inlineDocuments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                },
+                "slot": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slot",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "publishedAt": {
+            "type": "string"
+          },
+          "draft": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "content"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_task",
+      "description": "Create task.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "dueDate": {
+            "type": "string"
+          },
+          "responsibleId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "title"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "draft_customer_message",
+      "description": "Draft customer message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "messageType": {
+            "type": "string",
+            "enum": [
+              "email",
+              "sms"
+            ]
+          },
+          "subject": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "htmlText": {
+            "type": "string"
+          },
+          "recipientGroups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "BOARD_CHAIRS",
+                "BOARD_MEMBERS",
+                "BOARD_ALTERNATES",
+                "OWNERS",
+                "TENANTS",
+                "CO_HABITANTS",
+                "EXTERNALS"
+              ]
+            }
+          },
+          "recipientTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "directRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "directRecipientPersonIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "directRecipientOrganizationIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "recipientTagResidents": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "TENANTS",
+                "CO_HABITANTS"
+              ]
+            }
+          },
+          "recipientSectionIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "recipientSectionResidents": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "OWNERS",
+                "TENANTS",
+                "CO_HABITANTS"
+              ]
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "inlineDocuments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                },
+                "slot": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slot",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "scheduledAt": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "messageType",
+          "content"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_accounting_overview",
+      "description": "Get accounting overview.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minimum": 1
+          },
+          "periodStart": {
+            "type": "string"
+          },
+          "periodEnd": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "periodStart",
+          "periodEnd"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_board_report",
+      "description": "Get board report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "responseLanguage": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "priorityLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_communication_notification_groups",
+      "description": "Get communication notification groups.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "SMS"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "channel"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company",
+      "description": "Get company.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "boardPageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_activity_digest",
+      "description": "Get company activity digest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string"
+          },
+          "responseLanguage": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_economy_overview",
+      "description": "Get company economy overview.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_section_tags",
+      "description": "Get company section tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_snapshot",
+      "description": "Get company snapshot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_supplier",
+      "description": "Get company supplier.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "supplierId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "supplierId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_company_supplier_invoice_approval_status",
+      "description": "Get company supplier invoice approval status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_conversation",
+      "description": "Get conversation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "messageLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "translateToCountryId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "conversationId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_conversation_meta",
+      "description": "Get conversation meta.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "foldersParentId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "categoriesPageToken": {
+            "type": "string"
+          },
+          "foldersPageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_current_user",
+      "description": "Get current user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_document_archive",
+      "description": "Get document archive.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentType": {
+            "type": "string",
+            "enum": [
+              "ISSUE",
+              "SUPPLIER_FOR_COMPANY",
+              "HOMEPAGE",
+              "POST",
+              "PRACTICAL_INFO",
+              "PRIVATE",
+              "FDV",
+              "BUILDING",
+              "PROJECT",
+              "BYLAWS",
+              "HOUSE_RULES",
+              "ECONOMY",
+              "EXPENSE",
+              "MEETING",
+              "ANNUAL_MEETING",
+              "CONVERSATION",
+              "NEIGHBORHOOD_GROUP",
+              "NEIGHBORHOOD_POST",
+              "COMMUNICATION_COMMENT",
+              "NEWSLETTER",
+              "ROUTINE",
+              "INSURANCE",
+              "LOAN",
+              "INVOICE",
+              "ADHOC",
+              "ECONOMIC_REPORT",
+              "SETTLEMENT",
+              "SETTLEMENT_CUSTOM_COST",
+              "MESSAGE",
+              "INTERNAL_MESSAGE",
+              "OTHER",
+              "TRASH"
+            ]
+          },
+          "directoryId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_document_link",
+      "description": "Get document link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "documentId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_document_metadata",
+      "description": "Get document metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "documentId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_document_upload_options",
+      "description": "Get document upload options.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentType": {
+            "type": "string",
+            "enum": [
+              "ISSUE",
+              "SUPPLIER_FOR_COMPANY",
+              "HOMEPAGE",
+              "POST",
+              "PRACTICAL_INFO",
+              "PRIVATE",
+              "FDV",
+              "BUILDING",
+              "PROJECT",
+              "BYLAWS",
+              "HOUSE_RULES",
+              "ECONOMY",
+              "EXPENSE",
+              "MEETING",
+              "ANNUAL_MEETING",
+              "CONVERSATION",
+              "NEIGHBORHOOD_GROUP",
+              "NEIGHBORHOOD_POST",
+              "COMMUNICATION_COMMENT",
+              "NEWSLETTER",
+              "ROUTINE",
+              "INSURANCE",
+              "LOAN",
+              "INVOICE",
+              "ADHOC",
+              "ECONOMIC_REPORT",
+              "SETTLEMENT",
+              "SETTLEMENT_CUSTOM_COST",
+              "MESSAGE",
+              "INTERNAL_MESSAGE",
+              "OTHER",
+              "TRASH"
+            ]
+          },
+          "belongsToId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_economy_readiness",
+      "description": "Get economy readiness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_economy_status",
+      "description": "Get economy status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_insurances",
+      "description": "Get insurances.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "insuranceId": {
+            "type": "string"
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "startDateFrom": {
+            "type": "string"
+          },
+          "startDateTo": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_invoices",
+      "description": "Get invoices.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "archive": {
+            "type": "boolean"
+          },
+          "year": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_invoicing_accounts",
+      "description": "Get invoicing accounts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_issue",
+      "description": "Get issue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "issueId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "issueId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_loans",
+      "description": "Get loans.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "loanId": {
+            "type": "string"
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "startDateFrom": {
+            "type": "string"
+          },
+          "startDateTo": {
+            "type": "string"
+          },
+          "endDateFrom": {
+            "type": "string"
+          },
+          "endDateTo": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_meeting",
+      "description": "Get meeting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "meetingId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "meetingId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_meeting_prep",
+      "description": "Get meeting prep.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "meetingId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId",
+          "meetingId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_my_conversations",
+      "description": "Get my conversations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "unread": {
+            "type": "boolean"
+          },
+          "search": {
+            "type": "string"
+          },
+          "orderBy": {
+            "type": "string",
+            "enum": [
+              "LATEST_ACTIVITY_AT",
+              "CONVERSATION_STARTED_AT",
+              "LATEST_MESSAGE_AT",
+              "LATEST_EVENT_AT"
+            ]
+          },
+          "orderDirection": {
+            "type": "string",
+            "enum": [
+              "ASC",
+              "DESC"
+            ]
+          },
+          "includeTrashed": {
+            "type": "boolean"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_portfolio_overview",
+      "description": "Get portfolio overview.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "status": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          },
+          "sandboxOnly": {
+            "type": "boolean"
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_session_context",
+      "description": "Get session context.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_sms_readiness",
+      "description": "Get sms readiness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "broadcastId": {
+            "type": "string"
+          },
+          "includePurchases": {
+            "type": "boolean"
+          },
+          "purchasesPageToken": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_staff_portfolios",
+      "description": "Get staff portfolios.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "initialize_session_context",
+      "description": "Initialize session context.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_company_supplier_contacts",
+      "description": "List company supplier contacts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "supplierId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_user_actions",
+      "description": "List user actions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "mark_conversations_read",
+      "description": "Mark conversations read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "conversationIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "read": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "conversationIds",
+          "read"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "move_conversation_to_folder",
+      "description": "Move conversation to folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "folderId": {
+            "type": "string"
+          },
+          "topLevel": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "conversationId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "move_conversations_to_folder",
+      "description": "Move conversations to folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "conversationIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "folderId": {
+            "type": "string"
+          },
+          "topLevel": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "conversationIds"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "move_document",
+      "description": "Move document.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentId": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "documentId",
+          "parentId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rename_document",
+      "description": "Rename document.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "currentFileName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "documentId",
+          "fileName"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "reply_to_conversation",
+      "description": "Reply to conversation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "inlineDocuments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                },
+                "slot": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slot",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "conversationId",
+          "content"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "reveal_conversation_full_content",
+      "description": "Reveal conversation full content.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "conversationId": {
+            "type": "string"
+          },
+          "messageLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "translateToCountryId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "conversationId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "reveal_document_content",
+      "description": "Reveal document content.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "maxBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000000
+          },
+          "maxTextChars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "documentId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "reveal_loan_numbers",
+      "description": "Reveal loan numbers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "loanId": {
+            "type": "string"
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "startDateFrom": {
+            "type": "string"
+          },
+          "startDateTo": {
+            "type": "string"
+          },
+          "endDateFrom": {
+            "type": "string"
+          },
+          "endDateTo": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search",
+      "description": "Search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "query": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "companyPageToken": {
+            "type": "string"
+          },
+          "personPageToken": {
+            "type": "string"
+          },
+          "sandboxOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_accounting_entries",
+      "description": "Search accounting entries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "minimum": 1
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "minimum": 1
+            },
+            "minItems": 1,
+            "maxItems": 500
+          },
+          "periodStart": {
+            "type": "string"
+          },
+          "periodEnd": {
+            "type": "string"
+          },
+          "accountNumbers": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "projectIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "departmentIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "supplierIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "periodStart",
+          "periodEnd"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_companies",
+      "description": "Search companies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          },
+          "sandboxOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "search"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_company_details",
+      "description": "Search company details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "id",
+                "name",
+                "slug",
+                "orgNr",
+                "classification",
+                "status",
+                "country",
+                "managed",
+                "dedicatedEmail",
+                "invoiceReception",
+                "businessAgreement",
+                "businessAgreement.annualMeetingIncluded",
+                "businessAgreement.invoiceReception",
+                "businessAgreement.startAt",
+                "businessAgreement.signedAt",
+                "address",
+                "constructionYear",
+                "pricePerShare",
+                "economicReportsIncluded",
+                "note",
+                "administratorOrgNr",
+                "location",
+                "matrikkel",
+                "sections",
+                "appEnabled",
+                "legalObligations",
+                "relations"
+              ]
+            }
+          },
+          "sandboxOnly": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_company_suppliers",
+      "description": "Search company suppliers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string"
+          },
+          "category": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_conversations",
+      "description": "Search conversations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "IN_PROGRESS",
+                "COMPLETE",
+                "DONE",
+                "DRAFT",
+                "TRASHED"
+              ]
+            }
+          },
+          "categoryIds": {
+            "type": "string"
+          },
+          "folderId": {
+            "type": "string"
+          },
+          "folderIds": {
+            "type": "string"
+          },
+          "onlyRoot": {
+            "type": "boolean"
+          },
+          "byParticipantIds": {
+            "type": "string"
+          },
+          "byParticipantType": {
+            "type": "string",
+            "enum": [
+              "PERSON",
+              "ORGANIZATION",
+              "EMPLOYEE",
+              "INQUIRY",
+              "SUPPLIER_CONTACT",
+              "CLIENT_USER",
+              "BOARD"
+            ]
+          },
+          "assignedToUserId": {
+            "type": "string"
+          },
+          "assignedToUserIds": {
+            "type": "string"
+          },
+          "createdSince": {
+            "type": "string"
+          },
+          "updatedSince": {
+            "type": "string"
+          },
+          "readByCurrentUser": {
+            "type": "boolean"
+          },
+          "flaggedByCurrentUser": {
+            "type": "boolean"
+          },
+          "hasAttachments": {
+            "type": "boolean"
+          },
+          "latestPublicMessageSide": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "BOARD",
+                "NON_BOARD",
+                "NONE"
+              ]
+            }
+          },
+          "orderBy": {
+            "type": "string",
+            "enum": [
+              "LATEST_ACTIVITY_AT",
+              "CONVERSATION_STARTED_AT",
+              "LATEST_MESSAGE_AT",
+              "LATEST_EVENT_AT"
+            ]
+          },
+          "orderDirection": {
+            "type": "string",
+            "enum": [
+              "ASC",
+              "DESC"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_documents",
+      "description": "Search documents.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "documentIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "type": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ISSUE",
+                "SUPPLIER_FOR_COMPANY",
+                "HOMEPAGE",
+                "POST",
+                "PRACTICAL_INFO",
+                "PRIVATE",
+                "FDV",
+                "BUILDING",
+                "PROJECT",
+                "BYLAWS",
+                "HOUSE_RULES",
+                "ECONOMY",
+                "EXPENSE",
+                "MEETING",
+                "ANNUAL_MEETING",
+                "CONVERSATION",
+                "NEIGHBORHOOD_GROUP",
+                "NEIGHBORHOOD_POST",
+                "COMMUNICATION_COMMENT",
+                "NEWSLETTER",
+                "ROUTINE",
+                "INSURANCE",
+                "LOAN",
+                "INVOICE",
+                "ADHOC",
+                "ECONOMIC_REPORT",
+                "SETTLEMENT",
+                "SETTLEMENT_CUSTOM_COST",
+                "MESSAGE",
+                "INTERNAL_MESSAGE",
+                "OTHER",
+                "TRASH"
+              ]
+            }
+          },
+          "createdAtFrom": {
+            "type": "string"
+          },
+          "createdAtTo": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_expenses",
+      "description": "Search expenses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "FOR_APPROVAL",
+                "APPROVED",
+                "REJECTED"
+              ]
+            }
+          },
+          "dateOfPurchaseFrom": {
+            "type": "string"
+          },
+          "dateOfPurchaseTo": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_issues",
+      "description": "Search issues.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "mobile"
+              ]
+            },
+            "uniqueItems": true,
+            "maxItems": 2
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "IN_MEETING",
+                "CLOSED"
+              ]
+            }
+          },
+          "responsibleId": {
+            "type": "string"
+          },
+          "createdAtFrom": {
+            "type": "string"
+          },
+          "createdAtTo": {
+            "type": "string"
+          },
+          "updatedSince": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_meetings",
+      "description": "Search meetings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "PLANNING",
+                "NOTIFIED",
+                "IN_PROGRESS",
+                "TO_SIGN",
+                "SIGNED"
+              ]
+            }
+          },
+          "meetingDateFrom": {
+            "type": "string"
+          },
+          "meetingDateTo": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_sections",
+      "description": "Search sections.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "sectionIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CHECKED_IN",
+              "EXPLOITATION",
+              "SQUATTER",
+              "ILLEGAL_USE",
+              "SUSPICIOUS_ACTIVITY",
+              "EMPTY"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_suppliers",
+      "description": "Search suppliers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_suppliers_by_orgnr",
+      "description": "Search suppliers by orgnr.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orgNrs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_tasks",
+      "description": "Search tasks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "search": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "includeDeleted": {
+            "type": "boolean"
+          },
+          "responsibleId": {
+            "type": "string"
+          },
+          "dueDateFrom": {
+            "type": "string"
+          },
+          "dueDateTo": {
+            "type": "string"
+          },
+          "orderDirection": {
+            "type": "string",
+            "enum": [
+              "ASC",
+              "DESC"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "send_customer_message",
+      "description": "Send customer message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "messageType": {
+            "type": "string",
+            "enum": [
+              "email",
+              "sms"
+            ]
+          },
+          "messageId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "messageType",
+          "messageId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "send_meeting_summons",
+      "description": "Send meeting summons.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "meetingId": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "meetingId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "set_working_company",
+      "description": "Set working company.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "companyId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_email_newsletter_draft",
+      "description": "Update email newsletter draft.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "newsletterId": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "htmlText": {
+            "type": "string"
+          },
+          "recipientGroups": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ALL",
+                "BOARD_CHAIRS",
+                "BOARD_MEMBERS",
+                "BOARD_ALTERNATES",
+                "OWNERS",
+                "TENANTS",
+                "CO_HABITANTS",
+                "EXTERNALS"
+              ]
+            }
+          },
+          "recipientTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "directRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "directRecipientPersonIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "directRecipientOrganizationIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "recipientTagResidents": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "TENANTS",
+                "CO_HABITANTS"
+              ]
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "download_url": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "inlineDocuments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceDocumentId": {
+                  "type": "integer"
+                },
+                "fileId": {
+                  "type": "string"
+                },
+                "slot": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slot",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "removeDocumentIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "scheduledAt": {
+            "type": "string"
+          },
+          "clearSchedule": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "newsletterId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "update_issue",
+      "description": "Update issue.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "issueId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "proposedResolution": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "issueId"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "upload_document",
+      "description": "Upload document.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "documentType": {
+            "type": "string",
+            "enum": [
+              "ISSUE",
+              "SUPPLIER_FOR_COMPANY",
+              "HOMEPAGE",
+              "POST",
+              "PRACTICAL_INFO",
+              "PRIVATE",
+              "FDV",
+              "BUILDING",
+              "PROJECT",
+              "BYLAWS",
+              "HOUSE_RULES",
+              "ECONOMY",
+              "EXPENSE",
+              "MEETING",
+              "ANNUAL_MEETING",
+              "CONVERSATION",
+              "NEIGHBORHOOD_GROUP",
+              "NEIGHBORHOOD_POST",
+              "COMMUNICATION_COMMENT",
+              "NEWSLETTER",
+              "ROUTINE",
+              "INSURANCE",
+              "LOAN",
+              "INVOICE",
+              "ADHOC",
+              "ECONOMIC_REPORT",
+              "SETTLEMENT",
+              "SETTLEMENT_CUSTOM_COST",
+              "MESSAGE",
+              "INTERNAL_MESSAGE",
+              "OTHER",
+              "TRASH"
+            ]
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "download_url": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              },
+              "mime_type": {
+                "type": "string"
+              },
+              "file_name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "download_url",
+              "file_id"
+            ],
+            "additionalProperties": false
+          },
+          "sourceDocumentId": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "belongsToId": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "documentType"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}
