@@ -59,7 +59,7 @@ tool and one confirmation.
   `confirm_pending_communication`. Give `create_conversation` a `categoryId`: a draft without a category
   cannot be published or restored from the trash. `draft` true saves a DRAFT that nobody is notified about; it becomes
   visible with `publish_conversation`, which needs the category.
-- Participants: `participants[].personId` (or `organizationId`) is the id every tool takes. `id` and
+- Participants: `personId` in each entry of `participants` (or `organizationId`) is the id every tool takes. `id` and
   `participantRowId` are the row in that one thread. `active` false is a former participant.
 - `update_conversation_details` changes `title` or `categoryId`; its `content` only while the thread is
   DRAFT. `update_conversation` sets `status` DONE (also given as Complete) or IN_PROGRESS for one thread.

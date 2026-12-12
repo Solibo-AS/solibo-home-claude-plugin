@@ -21,7 +21,7 @@ already read those sources together.
    `recommendedMode` in `audience` and `relevantCompanies`. With exactly one company the working company is set
    for you. Never call it for a request that involves passwords, codes or tokens.
 2. Resolve the company from what the user wrote: `search_companies` with the name or organisation number
-   (the id is `items[].id`); use `search` when the words could also name a person. Do not ask for an id the
+   (the id is `id` in each entry of `items`); use `search` when the words could also name a person. Do not ask for an id the
    user already gave as a name. Several matches: ask which one.
 3. For a series of questions about one company, call `set_working_company` once. Later calls may omit
    `companyId`; passing a different `companyId` while a working company is set is an error.

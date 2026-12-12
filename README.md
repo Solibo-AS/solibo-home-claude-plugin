@@ -4,6 +4,8 @@ This repository owns the Claude plugin. Make changes to its manifest, skills, li
 
 For a release, update the Claude manifest version and changelog together and open a pull request against main. CI validates the package with Claude Code. The MCP service and ChatGPT plugin have their own repository and release process.
 
+Earlier versions are documented in the [release history](CHANGELOG.md).
+
 ## Directory review
 
 Use the public repository and the `solibo-home/` subdirectory for the existing listing. Keep developer commands and eval files at the repository root. The listing README describes what users can ask, what the service receives, how changes are confirmed and where to get help.
