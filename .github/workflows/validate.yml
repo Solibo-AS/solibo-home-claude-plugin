@@ -33,7 +33,8 @@ jobs:
             .displayName == "Solibo Home" and
             (.version | test("^[0-9]+\\.[0-9]+\\.[0-9]+$")) and
             .homepage == "https://mcp.solibo.no" and
-            .repository == "https://github.com/Solibo-AS/solibo-home-claude-plugin" and
+            (.privacyPolicyUrl | startswith("https://")) and
+            (.supportUrl | startswith("https://")) and
             .defaultEnabled == false and
             (has("mcpServers") | not)
           ' .claude-plugin/plugin.json
