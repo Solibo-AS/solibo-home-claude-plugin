@@ -40,7 +40,7 @@ strings except `directRecipientPersonIds`, `directRecipientOrganizationIds` and 
 | `list_homepage_post_comments` | read | `companyId`, `postId` | `commentId`, `count`, `pageToken` | `comments[].{id,authorName,text,textTruncated,status,createdAt,editedAt,replies[]}`, `contentNotice`, `next` in `paging` |
 | `list_neighborhood_groups` | read | `companyId` | `count`, `pageToken` | `groups[].{id,title,description,status,followerCount,followedByMe}`, `next` in `paging` |
 | `list_neighborhood_posts` | read | `companyId` | `groupId` (omit for the common feed), `count`, `pageToken` | `posts[].{id,groupId,title,categories,text,authorName,status,commentsEnabled,commentCount,lastActivityAt}`, `next` in `paging` |
-| `get_neighborhood_post` | read | `companyId`, `postId` | `commentId`, `commentCount`, `commentPageToken` | `post`, `comments[]` (with `replies[]`), `commentsPaging.next` |
+| `get_neighborhood_post` | read | `companyId`, `postId` | `commentId`, `commentCount`, `commentPageToken` | `post`, `comments[]` (with `replies[]`), `next` in `commentsPaging` |
 | `create_homepage_post_comment`, `create_neighborhood_post_comment` | preview, communication confirm | `companyId`, `postId`, `content` | `parentCommentId` (a top-level comment) | `commentId`, `parentCommentId`, `action` |
 | `update_homepage_post_comment`, `update_neighborhood_post_comment` | preview, communication confirm | `companyId`, `postId`, `commentId` (the user's own), `content` | none | `commentId`, `action` |
 | `delete_homepage_post_comment`, `delete_neighborhood_post_comment` | preview, communication confirm, destructive | `companyId`, `postId`, `commentId` (the user's own) | none | `commentId`, `action` |
@@ -50,7 +50,7 @@ strings except `directRecipientPersonIds`, `directRecipientOrganizationIds` and 
 | `send_letter`, `send_company_letter` | preview, communication confirm | `fullName`, `addressLineOne`, `postalArea`, `city` (+ `companyId` for the second), and `content` or `contentLines` | `subject`, `orgnr`, `personId`, `forcePrintJob` | `letterId`, `messageId` |
 | `confirm_pending_communication` | confirm | `previewId`, `confirmed` true | none | `pendingAction.{status,executed,dryRun}`, `result` |
 
-Attachment transport: `files[]` uses caller-chosen `file.file_id` and downloadable HTTPS `file.download_url` on a
+Attachment transport: `files[]` uses caller-chosen `file_id` in `file` and downloadable HTTPS `download_url` in `file` on a
 public host, including signed links that work without extra authorization headers. Local attachment
 IDs alone are insufficient. Each `attachments[]` source selects exactly one `fileId` or discovered
 `sourceDocumentId`; no raw bytes/base64. The configured per-file limit defaults to 20 MB; integrated

@@ -2,7 +2,7 @@
 
 Staff-only tools are hidden from non-staff lists: `get_staff_portfolios`, `set_acting_as`,
 `clear_acting_as`. Paged reads return `items[]`,
-`meta.totalCount` and `next` in `paging`. The accounting tools take integer ids; the rest take strings.
+`totalCount` in `meta` and `next` in `paging`. The accounting tools take integer ids; the rest take strings.
 
 | Tool | Required | Useful optional arguments | Result fields to use |
 |---|---|---|---|

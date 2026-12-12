@@ -41,7 +41,7 @@ The usual monthly set is `search_expenses`, `get_accounting_overview`, `get_invo
   (YYYY-MM-DD, 1 to 1096 days). `totals[]` per currency holds actual and budget income, expenses and net
   with variances; `dimensions[]` are projects and departments; `liquidity[]`. Amounts are decimal strings.
   Compare currencies separately. `budgetAvailable` false means "no budget", never zero. Report
-  `company.dataAsOf` and `company.dataStatus` with the numbers.
+  `dataAsOf` in `company` and `dataStatus` in `company` with the numbers.
 - `search_accounting_entries` for the lines behind a figure: same period arguments, `companyId` (integer),
   `accountNumbers` (1000 to 9999), `projectIds`, `departmentIds` or `supplierIds` (one company only),
   `search` of 3 to 100 characters matching account, project, department or supplier names, not voucher
@@ -81,7 +81,7 @@ The usual monthly set is `search_expenses`, `get_accounting_overview`, `get_invo
   discovery. It accepts attachments only, with no image, inline documents or removals. Preview the
   claim and receipts together, then after approval `confirm_pending_write` with only `previewId` and
   `confirmed` true.
-- A new file needs a downloadable HTTPS `file.download_url` on a public host and a caller-chosen `file.file_id`.
+- A new file needs a downloadable HTTPS `download_url` in `file` on a public host and a caller-chosen `file_id` in `file`.
   Signed links work without extra authorization headers. A client attachment, including a Claude local
   attachment, works only if the client supplies that URL. Never invent URLs, pass base64 or ask the user
   to publish private receipts. Limits: configured per-file maximum (default 20 MB), ten new files,
@@ -123,7 +123,7 @@ Every approval or rejection is a preview followed by a confirmation. The user na
   rows), `get_supplier_invoice_approval_counts` for cached counts. Companies listed as unverified are
   unknown, not zero.
 
-A confirmation result with `pendingAction.status` DRY_RUN changed nothing. An outcome-unknown error means
+A confirmation result with `status` in `pendingAction` DRY_RUN changed nothing. An outcome-unknown error means
 check Solibo Home before repeating.
 
 ## Identifiers

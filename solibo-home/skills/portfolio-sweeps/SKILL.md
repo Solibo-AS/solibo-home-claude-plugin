@@ -24,7 +24,7 @@ beats one call per company; a sweep over 800 companies with a per-company tool i
 2. Staff only, "my assigned companies": `get_staff_portfolios` lists administrators and accountants with
    their companies; pass those explicit `companyIds` onward. Assignment is not the same as readable
    access, and do not impersonate anyone to answer. `set_acting_as` with an `adminId` from that list
-   scopes later portfolio calls to that person's companies (needs `audience.canActAs`); `clear_acting_as`
+   scopes later portfolio calls to that person's companies (needs `canActAs` in `audience`); `clear_acting_as`
    ends it.
 3. A pinned working company narrows the `companyIds` tools to that company when `companyIds` is omitted.
    For a sweep, pass `companyIds` explicitly or `clear_working_company` first.
@@ -46,7 +46,7 @@ beats one call per company; a sweep over 800 companies with a per-company tool i
 | First invoice for newly managed companies | `get_invoice_history_for_companies` for the target window, then the same call for the earlier comparison window with `companyIds` limited to the companies that appeared in the first result; `open` true for unpaid rows; `count` is capped at 200 without a short company list |
 | Supplier-invoice approval backlog | `get_unapproved_invoices_overview` with `companyIds` (narrow it if it reports too many rows); companies listed as unverified are unknown, not zero |
 | Company conversation workload | `get_portfolio_overview` for open conversations grouped by company |
-| The same case, task, conversation, meeting, post or practical information in many companies | `create_issues_for_companies`, `create_tasks_for_companies`, `create_conversations_for_companies`, `create_meetings_for_companies`, `create_feed_posts_for_companies`, `create_practical_info_for_companies` with `companyIds` and templates such as {{company.name}}; one preview, one `confirm_pending_write` |
+| The same case, task, conversation, meeting, post or practical information in many companies | `create_issues_for_companies`, `create_tasks_for_companies`, `create_conversations_for_companies`, `create_meetings_for_companies`, `create_feed_posts_for_companies`, `create_practical_info_for_companies` with `companyIds` and templates with the supported company name placeholder; one preview, one `confirm_pending_write` |
 | Company master data in bulk (agreement dates, status) | `update_multiple_company_details` with `items[]` and `dryRun` true to validate; after approval the same `items` without `dryRun`, then `confirm_pending_write`. A company whose stored organisation number is invalid is refused by name (`items[n]`, company id) until that item carries a corrected `orgNr` |
 
 Board report or snapshot for every company in a list: these are single-company tools

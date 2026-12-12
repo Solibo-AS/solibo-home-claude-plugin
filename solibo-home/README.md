@@ -9,6 +9,12 @@ sees only what your account may see.
 Sign in with your Solibo Home account when prompted. The plugin uses the same
 permissions you have in Solibo Home.
 
+## Try it
+
+- “Give me a board briefing for the housing community I manage.”
+- “Which board meeting is next, and what still needs preparation?”
+- “Show me a preview of a newsletter about lift maintenance for the board to review.”
+
 ## Skills
 
 Each skill is a workflow the assistant loads when a request matches it. The
@@ -31,15 +37,22 @@ before a change, and the shape of the answer.
 | `document-filing` | Find, read, download, upload, rename and move documents |
 | `supplier-register` | Suppliers and supplier contacts, including imports from accounting entries |
 
-## Permissions and safety
+## Data and permissions
 
-- Solibo Home remains the source of truth for data and permissions.
-- Sensitive changes and communications use preview and confirmation flows
-  before anything is saved, sent, or published.
-- The plugin sends your requests and the assistant's tool calls to
-  the hosted Solibo Home service under your own account. It stores nothing itself.
-- Production currently provides tools only; interactive MCP Apps are not
-  enabled.
+Claude sends the arguments needed for your request to the hosted Solibo Home service.
+Solibo Home checks your account permissions and returns the requested records or a preview.
+Review the company, recipients and proposed changes before confirming. For a new
+attachment, preparing the preview can transfer and temporarily store the file before
+you confirm saving or sending it. Solibo Home records audit information for sensitive
+reads and changes. Read the [connector privacy policy](https://mcp.home.solibo.no/privacy)
+for details.
+
+## Troubleshooting
+
+If Claude asks you to connect, sign in with the account you use for Solibo Home.
+If a housing community is missing, check whether you can open it with the same
+account in Solibo Home. If a change has an uncertain outcome, check the record in
+Solibo Home before trying again. For help, contact [Solibo support](https://www.solibo.no/kontakt).
 
 ## Licence and trademarks
 
@@ -49,10 +62,3 @@ Solibo Home service or the MCP server, which stay behind each user's own account
 "Solibo" and "Solibo Home" are trademarks of Solibo AS. The MIT License grants no
 rights to those names: do not use them to name or brand a derived plugin, and do
 not present a derived plugin as published by Solibo AS.
-
-## Published behavior
-
-- The plugin is disabled by default in Claude Code so users explicitly opt in
-  before Claude connects to Solibo Home.
-- The bundled MCP server uses the remote HTTP transport.
-- Solibo Home OAuth scopes and user permissions continue to gate tool access.

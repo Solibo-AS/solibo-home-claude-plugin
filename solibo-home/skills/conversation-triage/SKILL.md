@@ -11,8 +11,8 @@ tool and one confirmation.
 ## Counts and sample
 
 1. Resolve the company (`search_companies`) and, for a session about one company, `set_working_company`.
-2. `get_conversation_meta` gives exact counts: `counts.new`, `counts.inProgress`, `counts.done`,
-   `counts.draft` (`counts.total` includes trashed threads). It also lists `folders[]` and `categories[]`,
+2. `get_conversation_meta` returns exact totals in `counts` for `new`, `inProgress`, `done` and
+   `draft`. Its `total` includes trashed threads. It also lists `folders[]` and `categories[]`,
    the source of every `folderId` and `categoryId`. "Open" means NEW plus IN_PROGRESS; read or unread is a
    separate signal (`readByCurrentUser`).
 3. `search_conversations` for the list. `status` takes one value per call, so open threads are two calls,
@@ -66,7 +66,7 @@ tool and one confirmation.
 
 ## Attachment transport
 
-Use `files[]` with a caller-chosen `file.file_id` and downloadable HTTPS `file.download_url` on a public host;
+Use `files[]` with a caller-chosen `file_id` in `file` and downloadable HTTPS `download_url` in `file` on a public host;
 `attachments[]` sources use exactly one matching `fileId` or discovered `sourceDocumentId`.
 Signed links work without extra authorization headers. A client attachment is usable only when the
 client provides that URL; a Claude local attachment ID alone is insufficient. Never invent URLs,
@@ -103,7 +103,7 @@ back as NEW at the top level (and notifies the category's responsibles when the 
 
 Each bulk call returns a preview listing the ids and the action. Show the count and the folder or status,
 get the user's approval, then `confirm_pending_write` with `previewId` and `confirmed` true. A result whose
-`pendingAction.status` is DRY_RUN changed nothing.
+`status` in `pendingAction` is DRY_RUN changed nothing.
 
 ## Answer shape
 

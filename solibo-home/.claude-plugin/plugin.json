@@ -11,7 +11,7 @@
   "repository": "https://github.com/Solibo-AS/solibo-home-claude-plugin",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://home.solibo.no/",
+  "documentationUrl": "https://github.com/Solibo-AS/solibo-home-claude-plugin/blob/main/solibo-home/README.md",
   "supportUrl": "https://www.solibo.no/kontakt",
   "privacyPolicyUrl": "https://mcp.home.solibo.no/privacy",
   "termsOfServiceUrl": "https://home.solibo.no/privacy/",

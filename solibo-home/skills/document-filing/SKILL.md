@@ -11,7 +11,7 @@ description: "Documents and files of a housing community in Solibo Home: find a 
 2. `search_documents` with `search` (words, "quoted phrases", or, -word; matches names, folders and the
    text of documents), `type` for the filing area, `createdAtFrom` and `createdAtTo`, `count` (default
    100). Results carry `displayName` (use it as the label), `fileName`, `type`, `isDirectory`, `parentId`,
-   `sourceDocumentId` (the id to reuse for attachments) and `searchMatch.matchedIn`. The document type is
+   `sourceDocumentId` (the id to reuse for attachments) and `matchedIn` in `searchMatch`. The document type is
    the filing area (BYLAWS, HOUSE_RULES, MEETING, ANNUAL_MEETING, INSURANCE, LOAN, FDV, ECONOMY, ...);
    content words such as "minutes" belong in `search`, not in `type`. `list_document_types` lists the
    areas.
@@ -36,8 +36,8 @@ description: "Documents and files of a housing community in Solibo Home: find a 
 
 ## Upload
 
-- New uploads require a downloadable HTTPS `file.download_url` on a public host and a caller-chosen
-  `file.file_id`, with optional `file.file_name` and `file.mime_type`. Signed links and links from other connectors
+- New uploads require a downloadable HTTPS `download_url` in `file` on a public host and a caller-chosen
+  `file_id` in `file`, with optional `file_name` in `file` and `mime_type` in `file`. Signed links and links from other connectors
   work when they download without extra authorization headers. A client attachment works only when
   the client provides that URL; a Claude local attachment ID alone does not. Never invent a URL,
   send base64 or ask the user to publish a private file.

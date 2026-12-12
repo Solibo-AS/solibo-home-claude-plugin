@@ -9,6 +9,8 @@ and plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [1.10.4] - 2026-12-12
 
+- Added example requests, troubleshooting and guidance on attachment previews to the listing.
+
 - Simplified the sign-in guidance and clarified how to read nested result fields in skills.
 
 ## [1.10.3] - 2026-12-10

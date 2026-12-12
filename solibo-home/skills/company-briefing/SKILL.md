@@ -76,7 +76,7 @@ each company where the user approves invoices `get_company_supplier_invoice_appr
 
 ## Reading the numbers
 
-- A source that could not be read is not zero. Check `sources.<name>.status` and `complete`; say "could
+- A source that could not be read is not zero. Check the named source’s `status` and `complete`; say "could
   not be read" instead of reporting 0.
 - In `activity`, `openIssueCount` is exact and `minimumPendingTaskCount` is a lower bound.
 - Rankings in `get_portfolio_overview` cover the returned page only. Do not ask the user to narrow a

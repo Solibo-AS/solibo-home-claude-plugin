@@ -51,7 +51,7 @@ and `reopen_issue`.
 `update_issue_report` (protocol text) and `update_issue_conclusion` (`resolution`) only work while the
 case is on the agenda of a meeting that is not closed: Solibo Home stores both on that meeting's agenda
 row. A closed case, or one on no agenda, is refused with the reason. Read them back with `get_issue`
-(`currentMeeting.report`, `currentMeeting.resolution`) or `get_meeting` (`issues[]`); `lastResolution`
+(the `report` and `resolution` fields of `currentMeeting`) or `get_meeting` (`issues[]`); `lastResolution`
 is filled only when the meeting has been closed.
 
 ## Create or change a meeting
