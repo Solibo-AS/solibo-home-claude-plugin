@@ -44,15 +44,14 @@ Solibo Home checks your account permissions and returns the requested records or
 Review the company, recipients and proposed changes before confirming. For a new
 attachment, preparing the preview can transfer and temporarily store the file before
 you confirm saving or sending it. Solibo Home records audit information for sensitive
-reads and changes. Read the [connector privacy policy](https://mcp.home.solibo.no/privacy)
-for details.
+reads and changes. The directory listing links to the connector privacy policy.
 
 ## Troubleshooting
 
 If Claude asks you to connect, sign in with the account you use for Solibo Home.
 If a housing community is missing, check whether you can open it with the same
 account in Solibo Home. If a change has an uncertain outcome, check the record in
-Solibo Home before trying again. For help, contact [Solibo support](https://www.solibo.no/kontakt).
+Solibo Home before trying again. Use the directory listing’s support option to contact Solibo.
 
 ## Licence and trademarks
 
