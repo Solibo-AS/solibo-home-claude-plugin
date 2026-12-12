@@ -28,7 +28,7 @@ customer register for billing identities, section recipients and delivery settin
    NOT_CONFIGURED, FORBIDDEN or UNKNOWN and describes bank statements only; an omitted amount is not zero;
    `source` SYNTHETIC means fixture data, say so.
 4. When the user's access includes it: `get_bank_account_transactions` lists one bank account's statement transactions, with
-   `bankAccountId` set to a `bankAccounts[].id` from `get_economy_status` and `from`/`to` dates (the last 31
+   `bankAccountId` set to a `id` in each entry of `bankAccounts` from `get_economy_status` and `from`/`to` dates (the last 31
    days by default, at most 366). Account numbers stay masked; `amount` is an unsigned decimal string, so
    read `creditDebitIndicator` for the direction.
 
@@ -47,7 +47,7 @@ The usual monthly set is `search_expenses`, `get_accounting_overview`, `get_invo
   `search` of 3 to 100 characters matching account, project, department or supplier names, not voucher
   text. Pages hold at most 100 rows: follow the `next` token in `paging`. Do not page through everything to compute a total
   that the overview already gives.
-- `get_accounting_project` for one project; `projectId` comes from `dimensions[].id` in the overview.
+- `get_accounting_project` for one project; `projectId` comes from `id` in each entry of `dimensions` in the overview.
 - `search_expenses` with `status` FOR_APPROVAL, APPROVED or REJECTED and `dateOfPurchaseFrom` or
   `dateOfPurchaseTo`. `companyId` on an item is filled only when `companyIds` named one company; when
   `companyScopeResolved` is false, search again with one company before `get_expense` or any decision.
@@ -77,7 +77,7 @@ The usual monthly set is `search_expenses`, `get_accounting_overview`, `get_invo
 ## Expense claims and receipts
 
 - `create_expense` takes the claim fields and optional `files[]` plus `attachments[]`: each source is
-  exactly one `fileId` matching `files[].file_id` or an existing `sourceDocumentId` from document
+  exactly one `fileId` matching `file_id` in each entry of `files` or an existing `sourceDocumentId` from document
   discovery. It accepts attachments only, with no image, inline documents or removals. Preview the
   claim and receipts together, then after approval `confirm_pending_write` with only `previewId` and
   `confirmed` true.
@@ -111,7 +111,7 @@ Every approval or rejection is a preview followed by a confirmation. The user na
   `approvalsGiven` in the result and say "approved" only when `fullyApproved` is true. A second approval by
   the same person, an expense without a receipt and an already approved expense are refused before a preview.
 - Supplier invoices: `get_company_supplier_invoice_approval_status` gives `forApprovalInvoiceIds` and
-  `invoices[].tripletexId`. If `invoiceRowsUnavailable` is true there are no ids and approval must happen in
+  `tripletexId` in each entry of `invoices`. If `invoiceRowsUnavailable` is true there are no ids and approval must happen in
   Solibo Home; say so. `approve_supplier_invoice` or `reject_supplier_invoice` take `invoiceId` set to the
   `tripletexId`; an id outside the queue is refused before anything changes.
 - To comment on a pending or archived supplier invoice, use `add_supplier_invoice_comment` with

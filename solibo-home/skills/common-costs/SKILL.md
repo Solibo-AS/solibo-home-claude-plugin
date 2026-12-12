@@ -25,7 +25,7 @@ setting when a complete list is needed.
 
 ## Prepare a change
 
-- **Fee lines.** Use `add_invoice_plan_line` with the whole company's yearly NOK amount, the
+- **Fee all fields in lines* Use `add_invoice_plan_line` with the whole company's yearly NOK amount, the
   income account, a distribution key, and the start month. Find the income account's `number`
   in `get_invoicing_accounts`. Use `change_invoice_plan_line` for a new yearly amount or percentage
   increase (rounded down to whole kroner), income account, distribution key or final month.
@@ -34,7 +34,7 @@ setting when a complete list is needed.
   have one planned change at a time. Use `cancel_invoice_plan_line_change` if the user wants to
   remove that revision, then prepare the replacement after cancellation is confirmed. Use
   `rename_invoice_plan_line` for text alone and `set_invoice_plan_line_active` to pause one line.
-- **Distribution keys.** Use `create_invoice_plan_distribution` for a custom key, either equal
+- **Distribution all fields in keys* Use `create_invoice_plan_distribution` for a custom key, either equal
   shares with optional exclusions or whole-number shares with a denominator equal to their sum.
   To change a custom key, use `update_invoice_plan_distribution` with the sections whose numerators
   change. Other numerators stay the same, but their fraction can change when the denominator changes.
@@ -42,7 +42,7 @@ setting when a complete list is needed.
   invoices for every line using the key. For a change to one line or from a future month, create
   a different key and set it on that line's revision. Use `delete_invoice_plan_distribution`
   only for a custom key with no references in any line revision.
-- **Schedule and plan.** Use `update_invoice_plan_settings` for interval, invoice day (due day in
+- **Schedule and all fields in plan* Use `update_invoice_plan_settings` for interval, invoice day (due day in
   due-date mode), days to due date or final month. The preview gives the effective date based on
   the next interval boundary. When changing intervals, Solibo Home uses the longer interval.
   The edit replaces any pending settings revision and keeps its values for omitted fields.

@@ -19,7 +19,7 @@ description: "Board meetings (styremøter, årsmøter) in a housing community in
    `boardSummary`, `answerGuidance`. Drill into
    `get_issue` for proposed resolutions and comments, `search_documents` for board papers (type MEETING or
    ANNUAL_MEETING, or the subject words), and `get_conversation` for a referenced thread.
-4. `get_meeting` only when participant details, RSVP, attendance or the agenda order (`issues[].sequence`)
+4. `get_meeting` only when participant details, RSVP, attendance or the agenda order (`sequence` in each entry of `issues`)
    are needed; contact fields only with `includeFields`.
 
 A briefing is read-only: it changes nothing and notifies nobody. Say so, and say which parts are samples.

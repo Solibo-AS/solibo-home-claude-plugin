@@ -6,7 +6,7 @@ description: "Suppliers (leverandører) of a housing community in Solibo Home: f
 # Supplier register
 
 Two ids exist: the catalogue supplier id, which every company-supplier tool takes as `supplierId`, and the
-relationship id (`items[].id`, also `items[].companySupplierId`, of `search_company_suppliers`), which none of
+relationship id (`id` in each entry of `items`, also `companySupplierId` in each entry of `items`, of `search_company_suppliers`), which none of
 them takes. The `supplierId` in
 accounting entries is a third, company-local id and does not work here either.
 
@@ -15,11 +15,11 @@ accounting entries is a third, company-local id and does not work here either.
 1. Resolve the company; `set_working_company` for a session about one company.
 2. `search_company_suppliers` with `companyId` and `search` (name or organisation number) or `category`
    (service categories, matched exactly) lists the company's suppliers:
-   `items[].supplierId` (pass this onward), `name`, `orgNr`, `serviceCategories`.
+   `supplierId` in each entry of `items` (pass this onward), `name`, `orgNr`, `serviceCategories`.
 3. `get_company_supplier` with `supplierId` adds `comments[]` (each with `id`, `content`, `emoticon`);
    `commentsAvailable` false means the comments could not be read, not that there are none.
 4. The shared catalogue: `search_suppliers` by name, `search_suppliers_by_orgnr` with `orgNrs`; both
-   return `items[].id` (the catalogue id, also `supplierId`), `name`, `orgNr`; the latter lists numbers
+   return `id` in each entry of `items` (the catalogue id, also `supplierId`), `name`, `orgNr`; the latter lists numbers
    without a supplier in `notFoundOrgNrs`. A permission error means the account may not
    browse the catalogue; say so.
 5. `search_organizations` and `get_organization` find organisations that are not suppliers yet.

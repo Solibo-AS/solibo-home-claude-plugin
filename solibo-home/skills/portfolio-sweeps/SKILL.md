@@ -34,7 +34,7 @@ beats one call per company; a sweep over 800 companies with a per-company tool i
 | Ask | Call |
 |---|---|
 | Rank the portfolio by workload or activity | `get_portfolio_overview` with `status` ACTIVE, `count` 1000 (`answerDraft`, `companies[]`, `totalCount`) |
-| Company facts as a list or CSV: org number, status, invoice reception, business agreement dates | `get_portfolio_overview` for the ids, then `search_company_details` with `companyIds`, `count` at least the number of ids, and `fields` such as [id, name, orgNr, status, invoiceReception, businessAgreement.startAt, businessAgreement.signedAt]; a long id list returns in one response |
+| Company facts as a list or CSV: org number, status, invoice reception, business agreement dates | `get_portfolio_overview` for the ids, then `search_company_details` with `companyIds`, `count` at least the number of ids, and `fields` such as [id, name, orgNr, status, invoiceReception, the startAt and signedAt selectors under businessAgreement (join each field name to its parent with a period)]; a long id list returns in one response |
 | Board members across companies | `get_portfolio_board_members` with `companyIds`, follow the `next` token in `paging` |
 | Accounting actuals, budgets and liquidity side by side | `get_accounting_portfolio_overview` with `periodStart`, `periodEnd` (exclusive, 1 to 1096 days), `companyIds` (max 500), `count` up to 100; follow the `next` token in `paging` before claiming completeness; compare currencies separately; a missing budget is "unavailable", never zero |
 | Cross-company cost lines | `search_accounting_entries` with integer `companyIds`, `accountNumbers` or `search`; supplier, project and department ids need one company |
